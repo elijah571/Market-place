@@ -1,5 +1,24 @@
 export const PAYMENT_GATEWAYS = Object.freeze(['stripe', 'paystack', 'flutterwave']);
 
+export const DEFAULT_STORE_BASE_CURRENCY = 'USD';
+
+/**
+ * The single currency the catalogue is priced and settled in.
+ *
+ * Products do not carry their own currency and no FX conversion exists, so the
+ * server must never let a client choose the charge currency. This is the one
+ * authoritative source of truth for the settlement currency.
+ */
+export const getStoreBaseCurrency = () => {
+  const configured = String(process.env.STORE_BASE_CURRENCY || '').trim().toUpperCase();
+  return configured || DEFAULT_STORE_BASE_CURRENCY;
+};
+
+export const isSupportedStoreCurrency = (currency) => {
+  const normalized = String(currency || '').trim().toUpperCase();
+  return normalized === getStoreBaseCurrency();
+};
+
 export const TRANSACTION_STATUS = Object.freeze({
   PENDING: 'pending',
   SUCCESSFUL: 'successful',

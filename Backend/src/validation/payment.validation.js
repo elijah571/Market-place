@@ -12,7 +12,9 @@ const gatewaySchema = z
 export const initializePaymentSchema = z.object({
   gateway: gatewaySchema,
   cartId: z.string().min(2, 'cartId is required'),
-  currency: z.string().optional(),
+  // Accepted but not trusted: the server derives the settlement currency from
+  // the store base currency and rejects any unsupported override.
+  currency: z.string().trim().toUpperCase().optional(),
 });
 
 export const verifyPaymentSchema = z.object({

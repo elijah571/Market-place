@@ -15,6 +15,7 @@ import {
 import {
   PAYMENT_STATUS,
   createOrderDocument,
+  releaseOrderInventory,
   syncOrderPaymentState,
 } from '../commerce/order.service.js';
 import { paymentService } from './payment.service.js';
@@ -22,10 +23,12 @@ import {
   buildVerificationTracking,
   resolveVerifiedPaymentContext,
   assertVerifiedAmountMatchesTransaction,
+  assertSettlementCurrency,
   toPaymentErrorMeta,
 } from './payment.helpers.js';
 import {
   buildPollingState,
+  normalizeTransactionStatus,
   roundMoney,
   toOrderPaymentStatus,
   TRANSACTION_STATUS,
@@ -122,18 +125,27 @@ const syncExistingOrderPayment = async ({
   }
 
   const order = transactionWithOrder.order;
-  syncOrderPaymentState(order, {
-    reference,
-    gateway,
-    paymentStatus: toOrderPaymentStatus(status),
-    providerStatus,
-    amount,
-    currency,
-    actor: 'payment_verification',
-    note: providerStatus,
-  });
+  const isRefund = normalizeTransactionStatus(status) === TRANSACTION_STATUS.REFUNDED;
 
-  await order.save({ validateBeforeSave: false });
+  await runWithOptionalTransaction(async (session) => {
+    syncOrderPaymentState(order, {
+      reference,
+      gateway,
+      paymentStatus: toOrderPaymentStatus(status),
+      providerStatus,
+      amount,
+      currency,
+      actor: 'payment_verification',
+      note: providerStatus,
+    });
+
+    // A refund/reversal returns the sold stock to inventory exactly once.
+    if (isRefund) {
+      await releaseOrderInventory(order, { session });
+    }
+
+    await order.save({ validateBeforeSave: false, ...(session ? { session } : {}) });
+  });
 
   clearOrderCache(transactionWithOrder.user);
 
@@ -171,6 +183,11 @@ const finalizeSuccessfulPayment = async ({
   userId,
   verificationAttempts,
 }) => {
+  // Defence in depth: a successful payment must be settled in the store base
+  // currency. Covers "orphan" references with no local transaction row, where
+  // assertVerifiedAmountMatchesTransaction is skipped.
+  assertSettlementCurrency(currency);
+
   const existingTransaction = await Transaction.findOne({ gateway, reference }).populate(
     'order'
   );
@@ -229,17 +246,22 @@ const finalizeSuccessfulPayment = async ({
   }
 
   const result = await runWithOptionalTransaction(async (session) => {
-    const activeCartQuery = Cart.findOne({
-      _id: resolvedCartId,
-      user: resolvedUserId,
-      status: 'active',
-    });
+    // Atomically CLAIM the cart: only one finalization can move it out of
+    // 'active'. Concurrent webhook + client-poll deliveries for the same
+    // reference therefore cannot both reserve inventory or both create an
+    // order — the loser falls through to the idempotent "already converted"
+    // path. This holds even without a MongoDB transaction (standalone dev).
+    const claimQuery = Cart.findOneAndUpdate(
+      { _id: resolvedCartId, user: resolvedUserId, status: 'active' },
+      { $set: { status: 'converting' } },
+      { new: true }
+    );
 
     if (session) {
-      activeCartQuery.session(session);
+      claimQuery.session(session);
     }
 
-    const cart = await activeCartQuery;
+    const cart = await claimQuery;
 
     if (!cart) {
       const convertedCartQuery = Cart.findOne({
@@ -264,7 +286,10 @@ const finalizeSuccessfulPayment = async ({
           actor: 'payment_verification',
           note: providerStatus,
         });
-        await convertedCart.convertedOrder.save({ validateBeforeSave: false });
+        await convertedCart.convertedOrder.save({
+          validateBeforeSave: false,
+          ...(session ? { session } : {}),
+        });
 
         const transaction = await saveTransaction({
           gateway,
@@ -293,10 +318,19 @@ const finalizeSuccessfulPayment = async ({
         };
       }
 
+      // Cart is mid-conversion by a concurrent finalizer: do not double-process.
+      if (convertedCart?.status === 'converting') {
+        throw new AppError(
+          'This checkout is already being finalized. Please retry shortly.',
+          409
+        );
+      }
+
       throw new AppError('Checkout cart not found or already converted', 404);
     }
 
-    const snapshot = await buildCartSnapshot(
+    try {
+      const snapshot = await buildCartSnapshot(
       {
         items: cart.items,
         shippingInfo: cart.shippingInfo,
@@ -339,6 +373,7 @@ const finalizeSuccessfulPayment = async ({
         },
         orderStatus: 'Processing',
         actor: 'payment_verification',
+        inventoryReserved: true,
       }),
     ];
 
@@ -377,6 +412,19 @@ const finalizeSuccessfulPayment = async ({
       }),
       created: true,
     };
+    } catch (error) {
+      // Finalization failed after claiming the cart. Release the claim so the
+      // checkout can be retried. Under a real transaction the abort already
+      // rolls the claim back, so this is only needed in non-transactional mode.
+      if (!session) {
+        await Cart.updateOne(
+          { _id: resolvedCartId, status: 'converting' },
+          { $set: { status: 'active' } }
+        );
+      }
+
+      throw error;
+    }
   });
 
   clearCommerceCache(resolvedUserId);

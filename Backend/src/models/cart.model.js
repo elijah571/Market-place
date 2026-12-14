@@ -139,8 +139,11 @@ const cartSchema = new mongoose.Schema(
       default: [],
     },
     status: {
+      // 'converting' is a short-lived claim held by a single finalization so
+      // concurrent webhook + poll deliveries cannot both convert the same cart
+      // (and thus cannot double-decrement inventory) even without transactions.
       type: String,
-      enum: ['active', 'converted'],
+      enum: ['active', 'converting', 'converted'],
       default: 'active',
     },
     convertedOrder: {

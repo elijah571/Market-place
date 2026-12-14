@@ -12,6 +12,7 @@ import userRoutes from './routes/user.routes.js';
 import orderRoutes from './routes/order.routes.js';
 import cartRoutes from './routes/cart.routes.js';
 import paymentRoutes from './routes/payment.routes.js';
+import paymentWebhookRoutes from './routes/paymentWebhook.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import promotionRoutes from './routes/promotion.routes.js';
 import { sanitizeRequest } from './middleware/sanitize.middleware.js';
@@ -90,6 +91,16 @@ app.use(
     },
     credentials: true,
   })
+);
+
+// Payment webhooks MUST be mounted before express.json so signature
+// verification receives the exact raw request body. They are unauthenticated
+// (verified by provider signature instead) and therefore sit outside JSON
+// parsing, sanitisation, CSRF, and the user/general rate limiters below.
+app.use(
+  '/api/v1/payments/webhook',
+  express.raw({ type: '*/*', limit: '1mb' }),
+  paymentWebhookRoutes
 );
 
 app.use(express.json({ limit: '10kb' }));

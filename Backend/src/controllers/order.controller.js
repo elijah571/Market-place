@@ -6,36 +6,36 @@ import { clearOrderCache } from '../utils/cache.js';
 import {
   buildCartSnapshot,
   isShippingInfoComplete,
-  reserveInventoryForItems,
 } from '../services/commerce/cart.service.js';
 import {
   appendOrderTimelineEntry,
+  assertOrderStatusTransition,
   createOrderDocument,
+  releaseOrderInventory,
   PAYMENT_STATUS,
 } from '../services/commerce/order.service.js';
+import { resolveStoreCurrency } from '../services/payment/payment.helpers.js';
 import { runWithOptionalTransaction } from '../utils/mongoTransactions.js';
 
 /* ===============================
    CREATE NEW ORDER
 ================================= */
 export const createOrder = asyncHandler(async (req, res) => {
-  const {
-    shippingInfo,
-    orderItems,
-    paymentInfo,
-    promoCode,
-    totalPrice,
-  } = req.body;
+  const { shippingInfo, orderItems, promoCode, totalPrice } = req.body;
 
   if (!shippingInfo || !orderItems || orderItems.length === 0) {
     throw new AppError('Order items and shipping info are required', 400);
   }
 
+  // The settlement currency is always derived server-side from the store base
+  // currency; a client cannot pick the currency an order is priced in.
+  const currency = resolveStoreCurrency();
+
   const snapshot = await buildCartSnapshot({
     items: orderItems,
     shippingInfo,
     promoCode,
-    currency: paymentInfo?.currency || 'USD',
+    currency,
   });
 
   if (!snapshot.items.length) {
@@ -57,48 +57,31 @@ export const createOrder = asyncHandler(async (req, res) => {
     );
   }
 
-  let order;
-  const requestedPaymentStatus = String(
-    paymentInfo?.status || PAYMENT_STATUS.PENDING
+  // Orders created through this endpoint are ALWAYS unpaid. Payment status,
+  // amount paid, inventory reservation and progression to a fulfilment state
+  // are owned exclusively by the verified payment flow
+  // (initializePayment -> verifyPayment -> finalizeSuccessfulPayment). Any
+  // payment fields supplied by the client are ignored. Inventory is only
+  // decremented once a payment is confirmed, so an unpaid order never holds
+  // stock permanently.
+  const order = await Order.create(
+    createOrderDocument({
+      userId: req.user._id,
+      snapshot,
+      payment: {
+        status: PAYMENT_STATUS.PENDING,
+        currency: snapshot.currency,
+      },
+      orderStatus: 'PendingPayment',
+      actor: 'customer',
+    })
   );
-  const isPaid =
-    requestedPaymentStatus.toLowerCase() === PAYMENT_STATUS.PAID.toLowerCase();
-  const normalizedPaymentStatus = isPaid
-    ? PAYMENT_STATUS.PAID
-    : PAYMENT_STATUS.PENDING;
-
-  order = await runWithOptionalTransaction(async (session) => {
-    await reserveInventoryForItems(snapshot.items, { session });
-
-    const createArgs = [
-      createOrderDocument({
-        userId: req.user._id,
-        snapshot,
-        payment: {
-          id: paymentInfo?.id || '',
-          gateway: paymentInfo?.gateway || '',
-          status: normalizedPaymentStatus,
-          providerStatus: paymentInfo?.providerStatus || '',
-          currency: paymentInfo?.currency || 'USD',
-          amountPaid: isPaid ? snapshot.summary.totalPrice : 0,
-        },
-        orderStatus: isPaid ? 'Processing' : 'PendingPayment',
-        actor: 'customer',
-      }),
-    ];
-
-    const [createdOrder] = session
-      ? await Order.create(createArgs, { session })
-      : await Order.create(createArgs);
-
-    return createdOrder;
-  });
 
   clearOrderCache(req.user._id);
 
   return sendSuccess(res, {
     status: 201,
-    message: 'Order created successfully',
+    message: 'Order created successfully. Awaiting payment.',
     data: order,
   });
 });
@@ -248,10 +231,6 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
     throw new AppError('Order not found', 404);
   }
 
-  if (order.orderStatus === 'Delivered') {
-    throw new AppError('Order has already been delivered', 400);
-  }
-
   const requestedStatus = String(req.body.status || '').trim();
   const allowedStatuses = ['Processing', 'Shipped', 'Delivered', 'Cancelled'];
 
@@ -259,24 +238,17 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
     throw new AppError('Invalid order status', 400);
   }
 
+  // Enforce the payment-gated state machine: no fulfilment transition
+  // (Processing/Shipped/Delivered) is allowed unless payment is verified, and
+  // terminal states cannot be re-opened.
+  assertOrderStatusTransition({
+    currentStatus: order.orderStatus,
+    requestedStatus,
+    paymentStatus: order.paymentInfo?.status,
+  });
+
   if (requestedStatus === 'Delivered') {
-    const paymentStatus = String(order.paymentInfo?.status || '').toLowerCase();
-    if (paymentStatus !== 'paid') {
-      throw new AppError(
-        'Order can only be marked as delivered after payment is completed',
-        400
-      );
-    }
-
     order.deliveredAt = Date.now();
-  }
-
-  if (requestedStatus === 'Shipped' && order.orderStatus === 'Delivered') {
-    throw new AppError('Delivered orders cannot move back to shipped', 400);
-  }
-
-  if (requestedStatus === 'Cancelled' && order.orderStatus === 'Delivered') {
-    throw new AppError('Delivered orders cannot be cancelled', 400);
   }
 
   order.orderStatus = requestedStatus;
@@ -287,7 +259,17 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
     actor: req.user.role || 'admin',
   });
 
-  await order.save();
+  // Cancelling an order that had reserved stock returns that stock to
+  // inventory exactly once (releaseOrderInventory is a no-op for unpaid orders
+  // that never reserved, and for orders already released).
+  await runWithOptionalTransaction(async (session) => {
+    if (requestedStatus === 'Cancelled') {
+      await releaseOrderInventory(order, { session });
+    }
+
+    await order.save(session ? { session } : undefined);
+  });
+
   clearOrderCache(order.user);
 
   return sendSuccess(res, {

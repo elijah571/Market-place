@@ -23,12 +23,10 @@ const orderItemSchema = z.object({
 export const createOrderSchema = z.object({
   shippingInfo: shippingSchema,
   orderItems: z.array(orderItemSchema).min(1),
-  paymentInfo: z
-    .object({
-      id: z.string().optional(),
-      status: z.string().optional(),
-    })
-    .optional(),
+  // NOTE: payment status/id/currency are intentionally NOT accepted here.
+  // Orders created through this endpoint are always unpaid; payment state is
+  // derived solely from a server-verified transaction. Any client-supplied
+  // paymentInfo is stripped by Zod before reaching the controller.
   itemPrice: z.preprocess((v) => Number(v), z.number().min(0)),
   taxPrice: z.preprocess((v) => Number(v), z.number().min(0)),
   shippingPrice: z.preprocess((v) => Number(v), z.number().min(0)),

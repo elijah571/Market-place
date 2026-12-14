@@ -17,19 +17,25 @@ import {
   serializeTransactionResponse,
   verifyPaymentForUser,
 } from '../services/payment/paymentTransaction.service.js';
+import { resolveStoreCurrency } from '../services/payment/payment.helpers.js';
 
 const normalizeGateway = (gateway) => String(gateway || '').toLowerCase();
 const serializeDocument = (document) =>
   typeof document?.toObject === 'function' ? document.toObject() : document;
 
 export const initializePayment = asyncHandler(async (req, res) => {
-  const { gateway, cartId, currency = 'USD' } = req.body;
+  const { gateway, cartId } = req.body;
 
   const normalizedGateway = normalizeGateway(gateway);
 
   if (!normalizedGateway || !cartId) {
     throw new AppError('gateway and cartId are required', 400);
   }
+
+  // Never trust a client-supplied currency: the catalogue is priced in a
+  // single base currency with no FX, so charging in any other currency would
+  // allow the buyer to settle a USD total in a far weaker currency.
+  const currency = resolveStoreCurrency(req.body.currency);
 
   const cart =
     (await Cart.findOne({
@@ -93,7 +99,7 @@ export const initializePayment = asyncHandler(async (req, res) => {
 
   const payload = {
     amount: Number(snapshot.summary.totalPrice),
-    currency: String(snapshot.currency || currency).toUpperCase(),
+    currency,
     email: req.user.email,
     metadata: {
       cartId: cart._id.toString(),

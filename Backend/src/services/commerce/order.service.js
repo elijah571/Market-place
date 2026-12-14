@@ -1,3 +1,6 @@
+import { AppError } from '../../utils/AppError.js';
+import { restockInventoryForItems } from './cart.service.js';
+
 const roundMoney = (value) => Number(Number(value || 0).toFixed(2));
 
 export const PAYMENT_STATUS = {
@@ -5,6 +8,47 @@ export const PAYMENT_STATUS = {
   PAID: 'Paid',
   FAILED: 'Failed',
   REFUNDED: 'Refunded',
+};
+
+// Fulfilment states that must never be reachable until payment is verified.
+const PAID_REQUIRED_ORDER_STATUSES = new Set(['Processing', 'Shipped', 'Delivered']);
+
+export const isOrderPaid = (paymentStatus) =>
+  String(paymentStatus || '').toLowerCase() === PAYMENT_STATUS.PAID.toLowerCase();
+
+/**
+ * Pure guard for admin-driven order status changes. An order cannot advance into
+ * any fulfilment state (Processing/Shipped/Delivered) unless its payment has
+ * been verified server-side. Terminal states (Delivered/Cancelled) are locked.
+ * Cancelling an unpaid order is always permitted.
+ *
+ * Throws AppError on an illegal transition; returns true when the transition is
+ * allowed.
+ */
+export const assertOrderStatusTransition = ({
+  currentStatus,
+  requestedStatus,
+  paymentStatus,
+}) => {
+  const current = String(currentStatus || '');
+  const next = String(requestedStatus || '');
+
+  if (current === 'Delivered') {
+    throw new AppError('Order has already been delivered', 400);
+  }
+
+  if (current === 'Cancelled') {
+    throw new AppError('Cancelled orders can no longer change status', 400);
+  }
+
+  if (PAID_REQUIRED_ORDER_STATUSES.has(next) && !isOrderPaid(paymentStatus)) {
+    throw new AppError(
+      `Order payment must be verified before it can be marked ${next}`,
+      400
+    );
+  }
+
+  return true;
 };
 
 export const buildOrderTimelineEntry = ({
@@ -47,6 +91,7 @@ export const createOrderDocument = ({
   payment = {},
   orderStatus = 'PendingPayment',
   actor = 'system',
+  inventoryReserved = false,
 }) => {
   const paymentStatus = String(payment.status || PAYMENT_STATUS.PENDING);
   const isPaid = paymentStatus.toLowerCase() === PAYMENT_STATUS.PAID.toLowerCase();
@@ -55,6 +100,7 @@ export const createOrderDocument = ({
     : 0;
 
   return {
+    inventoryReserved: Boolean(inventoryReserved),
     shippingInfo: snapshot.shippingInfo,
     orderItems: snapshot.items.map((item) => ({
       name: item.name,
@@ -183,4 +229,29 @@ export const syncOrderPaymentState = (
   });
 
   return order;
+};
+
+/**
+ * Pure guard: an order's reserved stock may be returned exactly once, and only
+ * if it actually reserved stock in the first place. Unpaid orders never
+ * decremented inventory, so they have nothing to restock.
+ */
+export const canReleaseOrderInventory = (order) =>
+  Boolean(order?.inventoryReserved) && !order?.inventoryReleasedAt;
+
+/**
+ * Restock the items of an order exactly once (refund / cancellation). Returns
+ * true if a restock was performed, false if it was a no-op (already released or
+ * nothing was ever reserved). Marks the order so it can never be restocked
+ * again. The caller is responsible for persisting the order.
+ */
+export const releaseOrderInventory = async (order, { session } = {}) => {
+  if (!canReleaseOrderInventory(order)) {
+    return false;
+  }
+
+  await restockInventoryForItems(order.orderItems || [], { session });
+  order.inventoryReleasedAt = new Date();
+
+  return true;
 };

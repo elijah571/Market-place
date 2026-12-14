@@ -4,6 +4,7 @@ import { AppError } from '../../utils/AppError.js';
 import { logger } from '../../utils/logger.js';
 import {
   buildPollingState,
+  getStoreBaseCurrency,
   normalizeTransactionStatus,
   roundMoney,
 } from './payment.constants.js';
@@ -103,6 +104,46 @@ export const withRetry = async ({
   }
 
   throw new AppError('Payment provider request failed', 502);
+};
+
+/**
+ * Resolve the currency a payment must be charged in. The client may only ask
+ * for the store's base currency; any other value is rejected rather than
+ * silently charged in a weaker currency (which would allow massive
+ * underpayment). Returns the server-derived settlement currency.
+ */
+export const resolveStoreCurrency = (requestedCurrency) => {
+  const baseCurrency = getStoreBaseCurrency();
+  const requested = String(requestedCurrency || '').trim().toUpperCase();
+
+  if (requested && requested !== baseCurrency) {
+    throw new AppError(
+      `Unsupported payment currency "${requested}". This store settles in ${baseCurrency}.`,
+      422
+    );
+  }
+
+  return baseCurrency;
+};
+
+/**
+ * Hard guard applied at finalization: the amount verified by the gateway must
+ * have been settled in the store's base currency. This protects references that
+ * have no local transaction row (where the amount/currency cross-check is
+ * skipped) from being finalized in a mismatched currency.
+ */
+export const assertSettlementCurrency = (currency) => {
+  const baseCurrency = getStoreBaseCurrency();
+  const verified = String(currency || '').trim().toUpperCase();
+
+  if (verified !== baseCurrency) {
+    throw new AppError(
+      'Verified payment currency does not match the store settlement currency',
+      409
+    );
+  }
+
+  return baseCurrency;
 };
 
 export const resolveVerifiedPaymentContext = ({

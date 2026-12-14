@@ -378,3 +378,39 @@ export const reserveInventoryForItems = async (items = [], { session } = {}) => 
     }
   }
 };
+
+/**
+ * Return previously-reserved stock to inventory (refund / cancellation). The
+ * inverse of reserveInventoryForItems. Callers MUST guard this with an
+ * idempotency flag (Order.inventoryReleasedAt) so a quantity is never restocked
+ * more than once. Stock can only ever increase here, so it is always safe.
+ */
+export const restockInventoryForItems = async (items = [], { session } = {}) => {
+  for (const item of items) {
+    const productId = item.product?._id || item.product;
+    const quantity = Number(item.quantity || 0);
+
+    if (!productId || quantity <= 0) {
+      continue;
+    }
+
+    if (item.variantId) {
+      await Product.updateOne(
+        { _id: productId, 'variants._id': item.variantId },
+        {
+          $inc: {
+            'variants.$.stock': quantity,
+            stock: quantity,
+          },
+        },
+        session ? { session } : undefined
+      );
+    } else {
+      await Product.updateOne(
+        { _id: productId },
+        { $inc: { stock: quantity } },
+        session ? { session } : undefined
+      );
+    }
+  }
+};

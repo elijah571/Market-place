@@ -149,6 +149,19 @@ const orderSchema = new mongoose.Schema(
       type: Date,
     },
 
+    // True once this order has decremented product stock (set at verified
+    // payment finalization). Orders created unpaid never reserve stock.
+    inventoryReserved: {
+      type: Boolean,
+      default: false,
+    },
+    // Set exactly once when reserved stock is returned to inventory
+    // (refund/cancellation). Guards against double restock.
+    inventoryReleasedAt: {
+      type: Date,
+      default: null,
+    },
+
     itemPrice: {
       type: Number,
       required: true,

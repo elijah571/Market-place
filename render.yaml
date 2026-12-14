@@ -19,6 +19,10 @@ services:
         value: 6000
       - key: MONGO_URI
         sync: false
+      # Payment/inventory finalization must run atomically. Requires MONGO_URI
+      # to point at a replica set (e.g. MongoDB Atlas).
+      - key: MONGO_REQUIRE_TRANSACTIONS
+        value: "true"
       - key: SEED_PRODUCT_OWNER_EMAIL
         sync: false
       - key: SEED_PRODUCT_COUNT
