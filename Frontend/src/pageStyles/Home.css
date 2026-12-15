@@ -720,3 +720,25 @@
     max-width: none;
   }
 }
+
+/* ---- NOVA home additions (emerald) ---- */
+.home-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.home-empty p { margin: 0; color: var(--text-soft); }
+
+.home-promise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.home-promise h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0.4rem 0 0.6rem; }
+.home-promise p { margin: 0; max-width: 52ch; }
+.home-promise-btn { background: #fff; color: var(--primary-dark); flex: none; }
+.home-promise-btn:hover { background: var(--primary-soft); }

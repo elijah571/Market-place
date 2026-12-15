@@ -247,40 +247,65 @@ const Checkout = () => {
     }
   };
 
+  const orderSummaryAside = (
+    <aside className="nova-summary checkout-summary" aria-label="Order summary">
+      <div className="checkout-summary-head">
+        <h3>Your order</h3>
+        <span className="nova-chip nova-chip--muted">
+          {cartSyncing ? 'Syncing...' : `${cartItems.length} items`}
+        </span>
+      </div>
+      <div className="nova-summary-row">
+        <span>Subtotal</span>
+        <strong>{formatCurrency(subtotal)}</strong>
+      </div>
+      <div className="nova-summary-row">
+        <span>Delivery</span>
+        <strong>{formatCurrency(shippingPrice)}</strong>
+      </div>
+      <div className="nova-summary-row">
+        <span>Tax</span>
+        <strong>{formatCurrency(taxPrice)}</strong>
+      </div>
+      {discountPrice > 0 && (
+        <div className="nova-summary-row summary-row--discount">
+          <span>Discount{appliedPromo?.code ? ` (${appliedPromo.code})` : ''}</span>
+          <strong>-{formatCurrency(discountPrice)}</strong>
+        </div>
+      )}
+      <div className="nova-summary-total">
+        <span>Total</span>
+        <strong>{formatCurrency(totalPrice)}</strong>
+      </div>
+      <div className="nova-summary-row">
+        <span>Payment method</span>
+        <strong>{gatewayOptions.find((item) => item.id === gateway)?.label || gateway}</strong>
+      </div>
+    </aside>
+  );
+
   return (
     <>
       <PageTitle title="Checkout" />
       <CheckoutPath activeStep={activeStep} />
-      <div className="shipping-form-container page-shell">
-        <div className="checkout-header">
-          <div>
-            <p className="checkout-kicker">Checkout</p>
-            <h2 className="shipping-form-header">Complete your order in three guided steps</h2>
-            <p className="checkout-subtitle">
-              We lock in shipping, pricing, and payment intent details before you leave the app.
-            </p>
-          </div>
-          <div className="checkout-status-cluster">
-            <div className="checkout-summary-pill">
-              {cartSyncing ? 'Syncing cart...' : `${cartItems.length} items ready`}
-            </div>
-            <div className="checkout-summary-pill checkout-summary-pill--accent">
-              {formatCurrency(totalPrice)} total
-            </div>
-          </div>
+      <div className="shipping-form-container page-shell page-stack">
+        <div className="nova-page-head">
+          <p className="nova-eyebrow">Checkout</p>
+          <h1>Delivery, payment, and review in three steps</h1>
+          <p>We confirm shipping, pricing, and payment details before you leave the store.</p>
         </div>
         {cartIssues.length > 0 && (
-          <div className="promo-active-row checkout-alert-row">
+          <div className="cart-alert-row checkout-alert-row">
             <span>{cartIssues.map((issue) => issue.message).join(' ')}</span>
           </div>
         )}
         <form className="shipping-form" onSubmit={handleCheckout}>
           {activeStep === 0 && (
-            <div className="checkout-stage-grid">
-              <div className="shipping-section checkout-panel">
+            <div className="nova-split">
+              <div className="shipping-section nova-card nova-card--pad">
                 <div className="checkout-section-head">
-                  <h3>Delivery Details</h3>
-                  <p>Choose a saved address or fill in a new one.</p>
+                  <h3>Delivery details</h3>
+                  <p>Choose a saved address or enter a new one.</p>
                 </div>
                 {(user?.addresses || []).length > 0 && (
                   <div className="saved-address-grid">
@@ -300,36 +325,36 @@ const Checkout = () => {
                     ))}
                   </div>
                 )}
-                <div className="shipping-form-grid">
-                  <div className="shipping-form-group">
+                <div className="nova-form-grid">
+                  <div className="nova-field">
                     <label htmlFor="country">Country</label>
                     <input id="country" name="country" value={shippingInfo.country} onChange={onInputChange} />
-                    {shippingErrors.country ? <small>{shippingErrors.country}</small> : null}
+                    {shippingErrors.country ? <small className="nova-field-error">{shippingErrors.country}</small> : null}
                   </div>
-                  <div className="shipping-form-group">
+                  <div className="nova-field">
                     <label htmlFor="state">State</label>
                     <input id="state" name="state" value={shippingInfo.state} onChange={onInputChange} />
-                    {shippingErrors.state ? <small>{shippingErrors.state}</small> : null}
+                    {shippingErrors.state ? <small className="nova-field-error">{shippingErrors.state}</small> : null}
                   </div>
-                  <div className="shipping-form-group">
+                  <div className="nova-field">
                     <label htmlFor="city">City</label>
                     <input id="city" name="city" value={shippingInfo.city} onChange={onInputChange} />
-                    {shippingErrors.city ? <small>{shippingErrors.city}</small> : null}
+                    {shippingErrors.city ? <small className="nova-field-error">{shippingErrors.city}</small> : null}
                   </div>
-                  <div className="shipping-form-group">
+                  <div className="nova-field">
                     <label htmlFor="address">Address</label>
                     <input id="address" name="address" value={shippingInfo.address} onChange={onInputChange} />
-                    {shippingErrors.address ? <small>{shippingErrors.address}</small> : null}
+                    {shippingErrors.address ? <small className="nova-field-error">{shippingErrors.address}</small> : null}
                   </div>
-                  <div className="shipping-form-group">
+                  <div className="nova-field">
                     <label htmlFor="pinCode">Pin Code</label>
                     <input id="pinCode" name="pinCode" value={shippingInfo.pinCode} onChange={onInputChange} />
-                    {shippingErrors.pinCode ? <small>{shippingErrors.pinCode}</small> : null}
+                    {shippingErrors.pinCode ? <small className="nova-field-error">{shippingErrors.pinCode}</small> : null}
                   </div>
-                  <div className="shipping-form-group">
+                  <div className="nova-field">
                     <label htmlFor="phoneNo">Phone Number</label>
                     <input id="phoneNo" name="phoneNo" value={shippingInfo.phoneNo} onChange={onInputChange} />
-                    {shippingErrors.phoneNo ? <small>{shippingErrors.phoneNo}</small> : null}
+                    {shippingErrors.phoneNo ? <small className="nova-field-error">{shippingErrors.phoneNo}</small> : null}
                   </div>
                 </div>
                 <label className="save-address-checkbox">
@@ -340,35 +365,21 @@ const Checkout = () => {
                   />
                   <span>Save this address for future orders</span>
                 </label>
-              </div>
-              <aside className="checkout-aside checkout-panel checkout-aside--feature">
-                <div className="checkout-aside-badge">Step 1</div>
-                <h3>Why this flow is faster</h3>
-                <p>
-                  Shipping, discounts, and stock are synced to the server before payment starts.
-                </p>
-                <div className="checkout-feature-list">
-                  <div>
-                    <strong>Server-approved totals</strong>
-                    <span>We verify promos, taxes, and shipping before you proceed.</span>
-                  </div>
-                  <div>
-                    <strong>Cleaner verification</strong>
-                    <span>Your payment status is confirmed directly with the provider.</span>
-                  </div>
+                <div className="checkout-action-row">
+                  <button type="button" className="nova-btn nova-btn--block" onClick={handleContinue}>
+                    Continue to payment
+                  </button>
                 </div>
-                <button type="button" className="shipping-submit-btn" onClick={handleContinue}>
-                  Continue to payment setup
-                </button>
-              </aside>
+              </div>
+              {orderSummaryAside}
             </div>
           )}
 
           {activeStep === 1 && (
-            <div className="checkout-stage-grid">
-              <div className="shipping-section checkout-panel">
+            <div className="nova-split">
+              <div className="shipping-section nova-card nova-card--pad">
                 <div className="checkout-section-head">
-                  <h3>Payment Setup</h3>
+                  <h3>Payment method</h3>
                   <p>Select the gateway that fits your checkout preference.</p>
                 </div>
                 <div className="gateway-grid">
@@ -380,8 +391,8 @@ const Checkout = () => {
                       onClick={() => setGateway(item.id)}
                     >
                       <div className="gateway-card-topline">
-                        <span className="gateway-card-badge">{item.accent}</span>
-                        <span className="gateway-card-mode">{item.mode}</span>
+                        <span className="nova-chip">{item.accent}</span>
+                        <span className="nova-chip nova-chip--muted">{item.mode}</span>
                       </div>
                       <strong>{item.label}</strong>
                       <span>{item.description}</span>
@@ -389,40 +400,24 @@ const Checkout = () => {
                   ))}
                 </div>
                 <div className="checkout-action-row">
-                  <button type="button" className="checkout-secondary-btn" onClick={() => setActiveStep(0)}>
+                  <button type="button" className="nova-btn nova-btn--ghost" onClick={() => setActiveStep(0)}>
                     Back
                   </button>
-                  <button type="button" className="shipping-submit-btn" onClick={() => setActiveStep(2)}>
+                  <button type="button" className="nova-btn" onClick={() => setActiveStep(2)}>
                     Review order
                   </button>
                 </div>
               </div>
-              <aside className="checkout-aside checkout-panel">
-                <div className="checkout-aside-badge">Step 2</div>
-                <h3>Delivery destination</h3>
-                <p>
-                  {shippingInfo.address}, {shippingInfo.city}, {shippingInfo.state}, {shippingInfo.country}
-                </p>
-                <div className="checkout-meta-stack">
-                  <div className="checkout-meta-item">
-                    <span>Selected gateway</span>
-                    <strong>{gatewayOptions.find((item) => item.id === gateway)?.label || gateway}</strong>
-                  </div>
-                  <div className="checkout-meta-item">
-                    <span>Checkout total</span>
-                    <strong>{formatCurrency(totalPrice)}</strong>
-                  </div>
-                </div>
-              </aside>
+              {orderSummaryAside}
             </div>
           )}
 
           {activeStep === 2 && (
-            <div className="checkout-stage-grid">
-              <div className="shipping-section checkout-panel">
+            <div className="nova-split">
+              <div className="shipping-section nova-card nova-card--pad">
                 <div className="checkout-section-head">
-                  <h3>Order Review</h3>
-                  <p>Confirm totals, promo savings, and delivery details before payment.</p>
+                  <h3>Review your order</h3>
+                  <p>Confirm items, totals, and delivery details before payment.</p>
                 </div>
                 <div className="review-summary-list">
                   {orderItems.map((item) => (
@@ -434,53 +429,22 @@ const Checkout = () => {
                     </div>
                   ))}
                 </div>
-              </div>
-              <aside className="checkout-aside checkout-panel order-total-panel">
-                <div className="checkout-aside-badge">Step 3</div>
-                <h3>Order total</h3>
-                <div className="checkout-total-list">
-                  <div className="checkout-total-row">
-                    <span>Subtotal</span>
-                    <strong>{formatCurrency(subtotal)}</strong>
-                  </div>
-                  <div className="checkout-total-row">
-                    <span>Shipping</span>
-                    <strong>{formatCurrency(shippingPrice)}</strong>
-                  </div>
-                  <div className="checkout-total-row">
-                    <span>Tax</span>
-                    <strong>{formatCurrency(taxPrice)}</strong>
-                  </div>
-                {discountPrice > 0 && (
-                  <div className="checkout-total-row checkout-total-row--discount">
-                    <span>Discount ({appliedPromo?.code})</span>
-                    <strong>-{formatCurrency(discountPrice)}</strong>
-                  </div>
-                )}
-                </div>
-                <div className="checkout-grand-total">
-                  <span>Total</span>
-                  <strong>{formatCurrency(totalPrice)}</strong>
-                </div>
-                <div className="checkout-meta-stack">
-                  <div className="checkout-meta-item">
-                    <span>Payment route</span>
-                    <strong>{gatewayOptions.find((item) => item.id === gateway)?.mode || 'Verification flow'}</strong>
-                  </div>
-                  <div className="checkout-meta-item">
-                    <span>Verification</span>
-                    <strong>Direct provider check</strong>
-                  </div>
+                <div className="review-delivery">
+                  <span className="nova-chip nova-chip--muted">Delivering to</span>
+                  <p>
+                    {shippingInfo.address}, {shippingInfo.city}, {shippingInfo.state}, {shippingInfo.country}
+                  </p>
                 </div>
                 <div className="checkout-action-row">
-                  <button type="button" className="checkout-secondary-btn" onClick={() => setActiveStep(1)}>
+                  <button type="button" className="nova-btn nova-btn--ghost" onClick={() => setActiveStep(1)}>
                     Back
                   </button>
-                  <button className="shipping-submit-btn" type="submit" disabled={submitting}>
+                  <button className="nova-btn" type="submit" disabled={submitting}>
                     {submitting ? 'Processing...' : 'Continue to payment'}
                   </button>
                 </div>
-              </aside>
+              </div>
+              {orderSummaryAside}
             </div>
           )}
         </form>

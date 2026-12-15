@@ -167,22 +167,22 @@ const AdminUsers = () => {
               <tbody>
                 {users.map((user) => (
                   <tr key={user._id}>
-                    <td>
+                    <td data-label="Name">
                       <p className="admin-table__primary">{user.name}</p>
                     </td>
-                    <td>{user.email}</td>
-                    <td>
+                    <td data-label="Email">{user.email}</td>
+                    <td data-label="Role">
                       <AdminStatusBadge tone={user.role === 'admin' ? 'warning' : 'info'}>
                         {sentenceCase(user.role)}
                       </AdminStatusBadge>
                     </td>
-                    <td>
+                    <td data-label="Verified">
                       <AdminStatusBadge tone={user.isVerified ? 'success' : 'danger'}>
                         {user.isVerified ? 'Verified' : 'Pending'}
                       </AdminStatusBadge>
                     </td>
-                    <td>{formatDateTime(user.createdAt)}</td>
-                    <td>
+                    <td data-label="Joined">{formatDateTime(user.createdAt)}</td>
+                    <td data-label="Actions">
                       <div className="admin-table__actions">
                         <Link
                           to={`/admin/users/${user._id}/role`}

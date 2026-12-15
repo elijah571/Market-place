@@ -44,32 +44,34 @@ const VerifyCode = () => {
   }, [verifySuccess, error, dispatch, navigate]);
 
   return (
-    <div className="form-container">
-      <div className="container">
-        <div className="form-content">
-          <div className="form">
-            <h2>Enter Verification Code</h2>
-            <p style={{ textAlign: 'center', marginBottom: '15px' }}>
-              📩 Please enter the code sent to your email to verify your account
-            </p>
-
-            <form onSubmit={handleSubmit}>
-              <div className="input-group">
-                <input
-                  type="text"
-                  placeholder="Enter verification code"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  required
-                />
-              </div>
-
-              <button type="submit" className="authBtn" disabled={loading}>
-                {loading ? 'Verifying...' : 'Verify Account'}
-              </button>
-            </form>
-          </div>
+    <div className="page-shell page-shell--narrow auth-page">
+      <div className="nova-card nova-card--pad auth-card">
+        <div className="auth-card-head">
+          <h2>Verify your email</h2>
+          <p>Enter the code we sent to your inbox to activate your account.</p>
         </div>
+
+        <form className="auth-card-form" onSubmit={handleSubmit}>
+          <div className="nova-field">
+            <label htmlFor="verify-code">Verification code</label>
+            <input
+              id="verify-code"
+              type="text"
+              placeholder="Enter verification code"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              required
+            />
+          </div>
+
+          <button type="submit" className="nova-btn nova-btn--block" disabled={loading}>
+            {loading ? 'Verifying...' : 'Verify Account'}
+          </button>
+
+          <p className="auth-hint">
+            Didn&apos;t get it? Check your spam folder or request a new code.
+          </p>
+        </form>
       </div>
     </div>
   );

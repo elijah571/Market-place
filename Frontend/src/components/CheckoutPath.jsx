@@ -5,23 +5,27 @@ const steps = ['Shipping', 'Confirm', 'Payment'];
 
 const CheckoutPath = ({ activeStep = 0 }) => {
   return (
-    <div className="checkoutPath">
-      {steps.map((label, index) => {
-        const completed = index < activeStep;
-        const active = index === activeStep;
+    <div className="checkoutPath page-shell">
+      <div className="nova-steps">
+        {steps.map((label, index) => {
+          const completed = index < activeStep;
+          const active = index === activeStep;
 
-        return (
-          <div
-            key={label}
-            className="checkoutPath-step"
-            completed={completed ? 'true' : 'false'}
-            active={active ? 'true' : 'false'}
-          >
-            <div className="checkoutPath-icon">{index + 1}</div>
-            <span className="checkoutPath-label">{label}</span>
-          </div>
-        );
-      })}
+          return (
+            <React.Fragment key={label}>
+              {index > 0 ? <span className="nova-step-sep">/</span> : null}
+              <span
+                className={`nova-step ${active || completed ? 'is-active' : ''}`}
+              >
+                <span className="nova-step-index">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {label}
+              </span>
+            </React.Fragment>
+          );
+        })}
+      </div>
     </div>
   );
 };

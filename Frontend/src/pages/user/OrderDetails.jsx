@@ -8,6 +8,28 @@ import { formatCurrency, formatDate, sentenceCase } from '../../utils/formatters
 
 const orderStatuses = ['PendingPayment', 'Processing', 'Shipped', 'Delivered'];
 
+const statusCopy = {
+  PendingPayment: 'We are waiting for your payment to clear.',
+  Processing: 'Your order is being prepared for dispatch.',
+  Shipped: 'Your parcel is on its way to you.',
+  Delivered: 'Your order has arrived. Enjoy!',
+};
+
+const orderStatusChip = (status) => {
+  switch (String(status)) {
+    case 'Delivered':
+      return 'nova-chip--success';
+    case 'Cancelled':
+      return 'nova-chip--danger';
+    case 'Shipped':
+      return 'nova-chip--info';
+    case 'Processing':
+      return 'nova-chip--warning';
+    default:
+      return 'nova-chip--muted';
+  }
+};
+
 const OrderDetails = () => {
   const { id } = useParams();
   const [loading, setLoading] = useState(true);
@@ -53,120 +75,111 @@ const OrderDetails = () => {
   return (
     <>
       <PageTitle title={`Order ${order._id.slice(-6)}`} />
-      <div className="order-box page-shell">
-        <div className="order-tracker">
-          {orderStatuses.map((status, index) => (
-            <div
-              key={status}
-              className={`order-tracker-step ${currentStatusIndex >= index ? 'active' : ''}`}
-            >
-              <span>{status}</span>
-            </div>
-          ))}
+      <div className="order-box page-shell page-stack">
+        <div className="nova-page-head order-head">
+          <div>
+            <p className="nova-eyebrow">Order #{order._id.slice(-8)}</p>
+            <h1>{statusCopy[order.orderStatus] || 'Here is your order summary'}</h1>
+            <p>Placed on {formatDate(order.createdAt)}</p>
+          </div>
+          <span className={`nova-chip ${orderStatusChip(order.orderStatus)}`}>
+            {sentenceCase(order.orderStatus)}
+          </span>
         </div>
-        <div className="table-block">
-          <h2 className="table-title">Order Summary</h2>
-          <div className="table-scroll">
-          <table className="table-main">
-            <thead className="table-head">
-              <tr>
-                <th className="head-cell">Order ID</th>
-                <th className="head-cell">Status</th>
-                <th className="head-cell">Payment</th>
-                <th className="head-cell">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="table-row">
-                <td className="table-cell">#{order._id.slice(-8)}</td>
-                <td className="table-cell">
-                  <span className={`status-tag ${order.orderStatus.toLowerCase()}`}>
-                    {sentenceCase(order.orderStatus)}
-                  </span>
-                </td>
-                <td className="table-cell">
-                  <span
-                    className={`pay-tag ${
-                      String(order.paymentInfo?.status).toLowerCase() === 'paid'
-                        ? 'paid'
-                        : 'not-paid'
-                    }`}
+
+        <div className="order-layout">
+          <div className="order-main">
+            <section className="nova-card nova-card--pad">
+              <h2 className="order-card-title">Delivery progress</h2>
+              <div className="nova-timeline">
+                {orderStatuses.map((status, index) => (
+                  <div
+                    key={status}
+                    className={`nova-timeline-item ${currentStatusIndex >= index ? 'is-done' : ''}`}
                   >
-                    {sentenceCase(order.paymentInfo?.status || 'Pending')}
-                  </span>
-                </td>
-                <td className="table-cell">{formatCurrency(order.totalPrice)}</td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-        </div>
+                    <span className="nova-timeline-dot" />
+                    <div>
+                      <h4>{sentenceCase(status)}</h4>
+                      <span>{statusCopy[status]}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
 
-        <div className="table-block">
-          <h2 className="table-title">Items</h2>
-          <div className="table-scroll">
-          <table className="table-main">
-            <thead className="table-head">
-              <tr>
-                <th className="head-cell">Image</th>
-                <th className="head-cell">Name</th>
-                <th className="head-cell">Qty</th>
-                <th className="head-cell">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {order.orderItems.map((item) => (
-                <tr className="table-row" key={`${item.product}-${item.variantId || ''}`}>
-                  <td className="table-cell">
+            <section className="nova-card nova-card--pad">
+              <h2 className="order-card-title">Items in this order</h2>
+              <ul className="order-items">
+                {order.orderItems.map((item) => (
+                  <li className="order-item" key={`${item.product}-${item.variantId || ''}`}>
                     <img src={item.image} alt={item.name} className="item-img" />
-                  </td>
-                  <td className="table-cell">{item.name}</td>
-                  <td className="table-cell">{item.quantity}</td>
-                  <td className="table-cell">{formatCurrency(item.price)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
-        </div>
+                    <div className="order-item-info">
+                      <strong>{item.name}</strong>
+                      <span>Qty {item.quantity}</span>
+                    </div>
+                    <span className="order-item-price">{formatCurrency(item.price)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-        <div className="table-block">
-          <h2 className="table-title">Shipping Details</h2>
-          <p>
-            {order.shippingInfo.address}, {order.shippingInfo.city}, {order.shippingInfo.state},{' '}
-            {order.shippingInfo.country}
-          </p>
-          <p>
-            Order created on {formatDate(order.createdAt)}
-            {order.deliveredAt ? ` and delivered on ${formatDate(order.deliveredAt)}` : ''}
-          </p>
-          {order.promoCode ? <p>Promo applied: {order.promoCode}</p> : null}
-        </div>
-        {(order.statusTimeline || []).length > 0 ? (
-          <div className="table-block">
-            <h2 className="table-title">Timeline</h2>
-            <div style={{ display: 'grid', gap: '0.75rem' }}>
-              {order.statusTimeline.map((entry, index) => (
-                <div
-                  key={`${entry.type}-${entry.status}-${entry.createdAt || index}`}
-                  style={{
-                    display: 'grid',
-                    gap: '0.15rem',
-                    padding: '0.85rem 1rem',
-                    border: '1px solid rgba(0,0,0,0.08)',
-                    borderRadius: '14px',
-                  }}
-                >
-                  <strong>
-                    {sentenceCase(entry.type)}: {sentenceCase(entry.status)}
-                  </strong>
-                  <span>{entry.note || 'Status updated'}</span>
-                  <small>{formatDate(entry.createdAt)}</small>
+            {(order.statusTimeline || []).length > 0 ? (
+              <section className="nova-card nova-card--pad">
+                <h2 className="order-card-title">Activity</h2>
+                <div className="nova-timeline">
+                  {order.statusTimeline.map((entry, index) => (
+                    <div
+                      key={`${entry.type}-${entry.status}-${entry.createdAt || index}`}
+                      className="nova-timeline-item is-done"
+                    >
+                      <span className="nova-timeline-dot" />
+                      <div>
+                        <h4>
+                          {sentenceCase(entry.type)}: {sentenceCase(entry.status)}
+                        </h4>
+                        <span>{entry.note || 'Status updated'}</span>
+                        <span className="order-activity-date">{formatDate(entry.createdAt)}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </section>
+            ) : null}
           </div>
-        ) : null}
+
+          <aside className="order-side">
+            <section className="nova-card nova-card--pad order-summary-card">
+              <h2 className="order-card-title">Payment</h2>
+              <div className="order-summary-row">
+                <span>Payment status</span>
+                <strong>{sentenceCase(order.paymentInfo?.status || 'Pending')}</strong>
+              </div>
+              <div className="order-summary-row order-summary-total">
+                <span>Total</span>
+                <strong>{formatCurrency(order.totalPrice)}</strong>
+              </div>
+              {order.promoCode ? (
+                <div className="order-summary-row">
+                  <span>Promo applied</span>
+                  <strong>{order.promoCode}</strong>
+                </div>
+              ) : null}
+            </section>
+
+            <section className="nova-card nova-card--pad">
+              <h2 className="order-card-title">Shipping to</h2>
+              <p className="order-address">
+                {order.shippingInfo.address}, {order.shippingInfo.city}, {order.shippingInfo.state},{' '}
+                {order.shippingInfo.country}
+              </p>
+              {order.deliveredAt ? (
+                <p className="order-address-note">
+                  Delivered on {formatDate(order.deliveredAt)}
+                </p>
+              ) : null}
+            </section>
+          </aside>
+        </div>
       </div>
     </>
   );

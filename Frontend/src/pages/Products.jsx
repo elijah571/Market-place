@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
-import '../pageStyles/Home.css';
 import '../pageStyles/Products.css';
 import PageTitle from '../components/PageTitle';
 import { useDispatch, useSelector } from 'react-redux';
@@ -324,33 +323,38 @@ const Products = () => {
   return (
     <>
       <PageTitle title="All Products" />
-      <section
-        className="catalog-hero home-surface home-backdrop"
-        style={{ '--hero-image': `url(${heroBackground})` }}
-      >
-        <div className="catalog-hero-copy">
-          <p className="products-kicker">Catalog layout refresh</p>
-          <h1>{keyword ? `Results for "${keyword}"` : 'Find products through a cleaner visual catalog'}</h1>
-          <p className="products-subtitle">
-            Explore curated categories, tighter filtering, and a stronger editorial header with rotating imagery.
-          </p>
-        </div>
-        <div className="catalog-hero-metrics">
-          <article>
-            <strong>{productCount || 0}</strong>
-            <span>Products in this view</span>
-          </article>
-          <article>
-            <strong>{catalogMeta.categories.length || 0}</strong>
-            <span>Departments</span>
-          </article>
-          <article>
-            <strong>{totalPage || 1}</strong>
-            <span>Pages of results</span>
-          </article>
-        </div>
-      </section>
-      <div className="products-layout page-shell">
+      <div className="products-layout page-shell page-stack">
+        <header
+          className="products-head"
+          style={{ '--hero-image': `url(${heroBackground})` }}
+        >
+          <div className="products-head-copy">
+            <p className="nova-eyebrow">
+              {category ? `${category}${subcategory ? ` / ${subcategory}` : ''}` : 'Catalog'}
+            </p>
+            <h1>{keyword ? `Results for "${keyword}"` : 'Shop all products'}</h1>
+            <p className="products-head-sub">
+              {hasFiltersApplied
+                ? `${productCount} items match your current filters.`
+                : `${productCount} products across our full range.`}
+            </p>
+          </div>
+          <div className="products-head-stats">
+            <article>
+              <strong>{productCount || 0}</strong>
+              <span>Results</span>
+            </article>
+            <article>
+              <strong>{catalogMeta.categories.length || 0}</strong>
+              <span>Departments</span>
+            </article>
+            <article>
+              <strong>{totalPage || 1}</strong>
+              <span>Pages</span>
+            </article>
+          </div>
+        </header>
+
         <FiltersPanel
           categories={catalogMeta.categories}
           selectedCategory={category || ''}
@@ -372,89 +376,10 @@ const Products = () => {
         />
 
         <div className="products-section">
-          <div className="products-page-header">
-            <div>
-              <p className="products-kicker">Catalog</p>
-              <h1>{keyword ? `Results for "${keyword}"` : 'Shop all products'}</h1>
-              <p className="products-subtitle">
-                {productCount} products found across curated departments and fast-moving categories.
-              </p>
-            </div>
-            <div className="products-summary-card">
-              <strong>{productCount || 0}</strong>
-              <span>products in this catalog view</span>
-            </div>
-          </div>
-          <div className="products-toolbar">
-            <div className="products-toolbar-copy">
-              <strong>{category ? `${category}${subcategory ? ` / ${subcategory}` : ''}` : 'All categories'}</strong>
-              <span>
-                {hasFiltersApplied
-                  ? 'Filters are shaping the current catalog view.'
-                  : 'Browse everything or narrow results with filters.'}
-              </span>
-            </div>
-            {activeFilters.length > 0 ? (
-              <div className="products-active-filters" aria-label="Active catalog filters">
-                {activeFilters.map((filter) => (
-                  <span key={filter.label} className="products-filter-pill">
-                    {filter.label}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <div className="catalog-feature-row">
-            <button
-              type="button"
-              className={`catalog-feature-card ${!category ? 'active' : ''}`}
-              onClick={() => handleCategory('')}
-            >
-              <strong>All Categories</strong>
-              <span>{catalogMeta.categories.length} departments</span>
-            </button>
-            {(catalogMeta.categories || []).slice(0, 3).map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                className={`catalog-feature-card ${category === item.label ? 'active' : ''}`}
-                onClick={() => handleCategory(item.label)}
-              >
-                <strong>{item.label}</strong>
-                <span>{item.count} items</span>
-              </button>
-            ))}
-          </div>
-
-          {subcategories.length > 0 ? (
-            <div className="products-subcategory-row">
-              <button
-                type="button"
-                className={`products-subcategory-pill ${!subcategory ? 'active' : ''}`}
-                onClick={() => handleSubcategory('')}
-              >
-                All subcategories
-              </button>
-              {subcategories.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  className={`products-subcategory-pill ${
-                    subcategory === item.label ? 'active' : ''
-                  }`}
-                  onClick={() => handleSubcategory(item.label)}
-                >
-                  <span>{item.label}</span>
-                  <small>{item.count}</small>
-                </button>
-              ))}
-            </div>
-          ) : null}
-
           {loading ? (
             <ProductSkeletonGrid count={8} />
           ) : products.length > 0 ? (
-            <div className="products-product-container">
+            <div className="nova-product-grid products-product-container">
               {products.map((product) => (
                 <Product key={product._id} product={product} />
               ))}

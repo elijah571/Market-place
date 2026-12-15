@@ -214,18 +214,20 @@ const ProductDetails = () => {
     <>
       <PageTitle title={`${product?.name || 'Product'} - Details`} />
 
-      <div className="product-details-container page-shell">
+      <div className="product-details-container page-shell page-stack">
         {loading ? (
           <Loader />
         ) : product ? (
           <>
             <div className="product-detail-container">
               <div className="product-image-container">
-                <img
-                  src={activeImage || displayedImage}
-                  alt={product?.name}
-                  className="product-detail-image"
-                />
+                <div className="product-detail-image-frame">
+                  <img
+                    src={activeImage || displayedImage}
+                    alt={product?.name}
+                    className="product-detail-image"
+                  />
+                </div>
                 <div className="product-thumbnail-row">
                   {galleryImages.map((image) => (
                     <button
@@ -241,12 +243,10 @@ const ProductDetails = () => {
               </div>
 
               <div className="product-info">
-                <p className="product-detail-kicker">
-                  {product?.subcategory || product?.category || 'Featured Product'}
+                <p className="nova-eyebrow product-detail-kicker">
+                  {product?.subcategory || product?.category || 'Featured'}
                 </p>
                 <h2>{product?.name}</h2>
-                <p className="product-description">{product?.description}</p>
-                <p className="product-price">{formatCurrency(displayedPrice)}</p>
 
                 <div className="product-rating">
                   <Rating value={product?.rating || 0} disabled={true} />
@@ -255,9 +255,12 @@ const ProductDetails = () => {
                   </span>
                 </div>
 
+                <p className="product-price">{formatCurrency(displayedPrice)}</p>
+                <p className="product-description">{product?.description}</p>
+
                 {availableColors.length > 0 && (
                   <div className="variant-section">
-                    <p className="quantity-label">Color:</p>
+                    <p className="quantity-label">Color</p>
                     <div className="variant-options">
                       {availableColors.map((color) => (
                         <button
@@ -275,7 +278,7 @@ const ProductDetails = () => {
 
                 {availableSizes.length > 0 && (
                   <div className="variant-section">
-                    <p className="quantity-label">Size:</p>
+                    <p className="quantity-label">Size</p>
                     <div className="variant-options">
                       {availableSizes.map((size) => (
                         <button
@@ -293,15 +296,15 @@ const ProductDetails = () => {
 
                 <div className="stock-status">
                   {availableStock > 0 ? (
-                    <span className="in-stock">In Stock ({availableStock} Available)</span>
+                    <span className="nova-chip nova-chip--success">In Stock ({availableStock} Available)</span>
                   ) : (
-                    <span className="out-of-stock">Out of Stock</span>
+                    <span className="nova-chip nova-chip--danger">Out of Stock</span>
                   )}
                 </div>
 
                 {availableStock > 0 && (
                   <div className="quantity-controls">
-                    <span className="quantity-label">Quantity:</span>
+                    <span className="quantity-label">Quantity</span>
                     <button className="quantity-button" onClick={decreaseQty}>
                       -
                     </button>
@@ -314,81 +317,94 @@ const ProductDetails = () => {
 
                 <div className="product-buy-row">
                   <button
-                    className="buy-now-btn"
+                    className="buy-now-btn nova-btn nova-btn--dark"
                     disabled={availableStock === 0 || cartSyncing}
                     onClick={() => handleAddToCart({ redirect: '/cart' })}
                   >
                     Buy Now
                   </button>
                   <button
-                    className="add-to-cart-btn"
+                    className="add-to-cart-btn nova-btn"
                     disabled={availableStock === 0 || cartSyncing}
                     onClick={() => handleAddToCart()}
                   >
-                    {cartSyncing ? 'Updating Cart...' : 'Add to Cart'}
+                    {cartSyncing ? 'Updating Cart...' : 'Add to Bag'}
                   </button>
                 </div>
 
-                <div className="product-benefits-grid">
-                  <article>
-                    <strong>Free Delivery</strong>
-                    <span>Enter your postal code for delivery availability</span>
-                  </article>
-                  <article>
-                    <strong>Return Delivery</strong>
-                    <span>Free 30-day returns. Details on checkout</span>
-                  </article>
-                  <article>
-                    <strong>Secure checkout</strong>
-                    <span>Stripe, Paystack, and Flutterwave support</span>
-                  </article>
-                </div>
-
-                <form className="review-form" onSubmit={handleSubmitReview}>
-                  <h3>Write a Review</h3>
-
-                  <Rating
-                    value={userRating}
-                    disabled={false}
-                    onRatingChange={(newRating) => setUserRating(newRating)}
-                  />
-
-                  <textarea
-                    placeholder="Write your review here..."
-                    className="review-input"
-                    value={reviewComment}
-                    onChange={(event) => setReviewComment(event.target.value)}
-                  ></textarea>
-
-                  <button type="submit" className="submit-review-btn" disabled={submittingReview}>
-                    {submittingReview ? 'Submitting...' : 'Submit Review'}
-                  </button>
-                </form>
+                <p className="product-trust-line">
+                  Free delivery &middot; 30-day returns &middot; Secure checkout
+                </p>
               </div>
             </div>
 
             <div className="reviews-container">
-              <h3>Customer Reviews</h3>
+              <div className="nova-section-head">
+                <div>
+                  <p className="nova-eyebrow">Reviews</p>
+                  <h3 className="nova-section-title">What customers are saying</h3>
+                </div>
+              </div>
 
-              {product?.reviews?.length > 0 ? (
-                product.reviews.map((review) => (
-                  <div key={review._id} className="review-item">
-                    <div className="review-header">
-                      <Rating value={review.rating} disabled={true} />
-                    </div>
-                    <p className="review-comment">{review.comment}</p>
-                    <p className="review-name">By {review.name}</p>
-                  </div>
-                ))
-              ) : (
-                <p>No Reviews Yet</p>
-              )}
+              <div className="reviews-layout">
+                <div className="reviews-summary nova-card nova-card--pad">
+                  <strong className="reviews-summary-score">
+                    {(product?.rating || 0).toFixed(1)}
+                  </strong>
+                  <Rating value={product?.rating || 0} disabled={true} />
+                  <span className="reviews-summary-count">
+                    Based on {product?.numOfReviews || 0} review{(product?.numOfReviews || 0) === 1 ? '' : 's'}
+                  </span>
+
+                  <form className="review-form" onSubmit={handleSubmitReview}>
+                    <h4>Write a review</h4>
+
+                    <Rating
+                      value={userRating}
+                      disabled={false}
+                      onRatingChange={(newRating) => setUserRating(newRating)}
+                    />
+
+                    <textarea
+                      placeholder="Share your experience with this product..."
+                      className="review-input"
+                      value={reviewComment}
+                      onChange={(event) => setReviewComment(event.target.value)}
+                    ></textarea>
+
+                    <button type="submit" className="submit-review-btn nova-btn" disabled={submittingReview}>
+                      {submittingReview ? 'Submitting...' : 'Submit Review'}
+                    </button>
+                  </form>
+                </div>
+
+                <div className="reviews-list">
+                  {product?.reviews?.length > 0 ? (
+                    product.reviews.map((review) => (
+                      <div key={review._id} className="review-item nova-card nova-card--pad">
+                        <div className="review-header">
+                          <Rating value={review.rating} disabled={true} />
+                          <p className="review-name">{review.name}</p>
+                        </div>
+                        <p className="review-comment">{review.comment}</p>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="reviews-empty">No reviews yet. Be the first to share your thoughts.</p>
+                  )}
+                </div>
+              </div>
             </div>
 
             {recommendations.length > 0 && (
               <div className="reviews-container">
-                <h3>You May Also Like</h3>
-                <div className="product-recommendations-grid">
+                <div className="nova-section-head">
+                  <div>
+                    <p className="nova-eyebrow">More picks</p>
+                    <h3 className="nova-section-title">You may also like</h3>
+                  </div>
+                </div>
+                <div className="nova-product-grid product-recommendations-grid">
                   {recommendations.map((recommendedProduct) => (
                     <ProductCard product={recommendedProduct} key={recommendedProduct._id} />
                   ))}

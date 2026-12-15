@@ -218,23 +218,23 @@ const AdminOrders = () => {
 
                   return (
                     <tr key={order._id}>
-                      <td>
+                      <td data-label="Order ID">
                         <p className="admin-table__primary">#{order._id.slice(-8)}</p>
                         <p className="admin-table__secondary">{order.promoCode || 'No promo code'}</p>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <AdminStatusBadge tone={getOrderTone(order.orderStatus)}>
                           {sentenceCase(order.orderStatus)}
                         </AdminStatusBadge>
                       </td>
-                      <td>
+                      <td data-label="Payment">
                         <AdminStatusBadge tone={getOrderTone(paymentStatus)}>
                           {sentenceCase(paymentStatus)}
                         </AdminStatusBadge>
                       </td>
-                      <td>{formatCurrency(order.totalPrice)}</td>
-                      <td>{formatDateTime(order.createdAt)}</td>
-                      <td>
+                      <td data-label="Total">{formatCurrency(order.totalPrice)}</td>
+                      <td data-label="Created">{formatDateTime(order.createdAt)}</td>
+                      <td data-label="Actions">
                         <div className="admin-table__actions">
                           <Link
                             to={`/admin/orders/${order._id}`}

@@ -1,3 +1,5 @@
+/* Product catalog — list cell styling, emerald theme. */
+
 .admin-product-cell {
   display: flex;
   align-items: center;
@@ -5,11 +7,10 @@
 }
 
 .admin-product-thumb {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
-  border-radius: 18px;
-  background: rgba(248, 250, 252, 0.92);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
 }
-  

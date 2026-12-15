@@ -12,8 +12,8 @@ const AdminLayout = () => {
         <div className="admin-layout page-shell">
           <aside className="admin-sidebar" aria-label="Admin navigation">
             <div className="admin-sidebar__intro">
-              <p className="admin-sidebar__eyebrow">Control room</p>
-              <h1 className="admin-sidebar__title">Admin Studio</h1>
+              <p className="admin-sidebar__eyebrow">Marketplace / Ops</p>
+              <h1 className="admin-sidebar__title">Store operations</h1>
               <p className="admin-sidebar__description">
                 A sharper workspace for managing products, orders, users, and reviews without
                 bouncing across disconnected screens.

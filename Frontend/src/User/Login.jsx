@@ -64,49 +64,56 @@ const Login = () => {
   return (
     <AuthShell
       eyebrow="Welcome back"
-      title="Sign in to keep your cart, saved products, and order history in sync."
-      description="Your checkout progress, wishlist, and address book follow you across devices with a cleaner storefront flow."
+      title="picks up right where you left off."
+      description="Sign in to keep your cart, saved products, and order history in sync across every device."
       alternateLink={{ to: '/signup', label: 'Create account' }}
     >
-      <div className="form-container">
-        <div className="form-content">
-          <form className="form" onSubmit={loginSubmit}>
-            <h2>Login</h2>
-
-            <div className="input-group">
-              <label htmlFor="login-email">Email</label>
-              <input
-                id="login-email"
-                type="email"
-                placeholder="Enter email"
-                name="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="input-group">
-              <label htmlFor="login-password">Password</label>
-              <input
-                id="login-password"
-                type="password"
-                placeholder="Enter Password"
-                name="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-
-            <button className="authBtn" type="submit">
-              {loading ? 'Signing in...' : 'Login'}
-            </button>
-
-            <p className="form-links">
-              Don&apos;t have an account? <Link to="/signup">Sign up here</Link>
-            </p>
-          </form>
+      <form className="auth-form" onSubmit={loginSubmit}>
+        <div className="auth-form-head">
+          <h2>Sign in</h2>
+          <p>Enter your details to access your account.</p>
         </div>
-      </div>
+
+        <div className="auth-form-fields">
+          <div className="nova-field">
+            <label htmlFor="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              placeholder="Enter email"
+              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div className="nova-field">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              placeholder="Enter Password"
+              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+
+          <div className="auth-form-aux">
+            <Link to="/resetToken" className="nova-link">
+              Forgot password?
+            </Link>
+          </div>
+
+          <button className="nova-btn nova-btn--block" type="submit">
+            {loading ? 'Signing in...' : 'Login'}
+          </button>
+        </div>
+
+        <p className="auth-form-links">
+          Don&apos;t have an account? <Link to="/signup">Sign up here</Link>
+        </p>
+      </form>
     </AuthShell>
   );
 };

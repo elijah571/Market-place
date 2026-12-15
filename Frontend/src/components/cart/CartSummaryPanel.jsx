@@ -23,29 +23,32 @@ const CartSummaryPanel = ({
   lastSyncedAt,
   isAuthenticated,
 }) => (
-  <aside className="price-summary" aria-label="Cart summary">
+  <aside className="price-summary nova-summary" aria-label="Cart summary">
     <div className="cart-summary-hero">
-      <div>
-        <p className="cart-kicker">Summary</p>
-        <h3 className="price-summary-heading">Ready when you are</h3>
-      </div>
-      <span className="cart-items-count">
+      <h3>Order summary</h3>
+      <span className="nova-chip nova-chip--muted">
         {syncing ? 'Syncing...' : `${itemCount} items`}
       </span>
     </div>
 
-    <div className="summary-item">
+    <div className="nova-summary-row">
       <span>Subtotal</span>
-      <span>{formatCurrency(subtotal)}</span>
+      <strong>{formatCurrency(subtotal)}</strong>
     </div>
-    <div className="summary-item">
-      <span>Shipping</span>
-      <span>{formatCurrency(shippingPrice)}</span>
+    <div className="nova-summary-row">
+      <span>Delivery</span>
+      <strong>{formatCurrency(shippingPrice)}</strong>
     </div>
-    <div className="summary-item">
+    <div className="nova-summary-row">
       <span>Tax</span>
-      <span>{formatCurrency(taxPrice)}</span>
+      <strong>{formatCurrency(taxPrice)}</strong>
     </div>
+    {discountPrice > 0 && (
+      <div className="nova-summary-row summary-row--discount">
+        <span>Discount</span>
+        <strong>-{formatCurrency(discountPrice)}</strong>
+      </div>
+    )}
 
     <div className="promo-box">
       <label htmlFor="promo-code">Promo code</label>
@@ -56,7 +59,7 @@ const CartSummaryPanel = ({
           onChange={(event) => onPromoCodeChange(event.target.value.toUpperCase())}
           placeholder="Enter code"
         />
-        <button type="button" onClick={onApplyPromo} disabled={applyingPromo || syncing}>
+        <button type="button" className="nova-btn nova-btn--sm" onClick={onApplyPromo} disabled={applyingPromo || syncing}>
           {applyingPromo ? 'Applying...' : 'Apply'}
         </button>
       </div>
@@ -86,21 +89,14 @@ const CartSummaryPanel = ({
       ) : null}
     </div>
 
-    {discountPrice > 0 && (
-      <div className="summary-item discount">
-        <span>Discount</span>
-        <span>-{formatCurrency(discountPrice)}</span>
-      </div>
-    )}
-
-    <div className="summary-total">
+    <div className="nova-summary-total">
       <span>Total</span>
-      <span>{formatCurrency(totalPrice)}</span>
+      <strong>{formatCurrency(totalPrice)}</strong>
     </div>
 
     <div className="cart-summary-actions">
       <button
-        className="checkout-btn"
+        className="checkout-btn nova-btn nova-btn--block"
         disabled={syncing || hasBlockingIssues}
         onClick={onCheckout}
       >
@@ -109,12 +105,12 @@ const CartSummaryPanel = ({
           : hasBlockingIssues
             ? 'Resolve cart issues'
             : isAuthenticated
-              ? 'Proceed to checkout'
+              ? 'Continue to checkout'
               : 'Sign in to checkout'}
       </button>
       <button
         type="button"
-        className="cart-secondary-btn"
+        className="cart-secondary-btn nova-btn nova-btn--ghost nova-btn--block"
         onClick={onClearCart}
         disabled={syncing}
       >

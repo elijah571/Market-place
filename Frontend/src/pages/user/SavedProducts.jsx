@@ -31,30 +31,33 @@ const SavedProducts = ({ title = 'Saved Products', heading = 'Saved Products' })
   return (
     <>
       <PageTitle title={title} />
-      <div className="saved-products-page">
-        <div className="saved-products-shell">
-          <div className="saved-products-header">
-            <p className="saved-products-kicker">Wishlist</p>
+      <div className="saved-products-page page-shell page-stack">
+        <div className="nova-page-head saved-products-header">
+          <div>
+            <p className="nova-eyebrow">Wishlist</p>
             <h1>{heading}</h1>
-            <p className="saved-products-subtitle">
-              Keep track of the products you love and jump back in anytime.
-            </p>
+            <p>Your bookmarked pieces, ready whenever you are.</p>
           </div>
-
-          {wishlistLoading ? (
-            <ProductSkeletonGrid count={6} />
-          ) : wishlistProducts.length > 0 ? (
-            <div className="saved-products-grid">
-              {wishlistProducts.map((product) => (
-                <Product product={product} key={product._id} />
-              ))}
-            </div>
-          ) : (
-            <div className="saved-products-empty">
-              <NoProduct />
-            </div>
-          )}
+          {!wishlistLoading && wishlistProducts.length > 0 ? (
+            <span className="nova-chip saved-products-count">
+              {wishlistProducts.length} saved
+            </span>
+          ) : null}
         </div>
+
+        {wishlistLoading ? (
+          <ProductSkeletonGrid count={6} />
+        ) : wishlistProducts.length > 0 ? (
+          <div className="nova-product-grid saved-products-grid">
+            {wishlistProducts.map((product) => (
+              <Product product={product} key={product._id} />
+            ))}
+          </div>
+        ) : (
+          <div className="nova-card saved-products-empty">
+            <NoProduct />
+          </div>
+        )}
       </div>
     </>
   );

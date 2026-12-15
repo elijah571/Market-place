@@ -137,7 +137,7 @@ const AdminProducts = () => {
                 <tbody>
                   {products.map((product) => (
                     <tr key={product._id}>
-                      <td>
+                      <td data-label="Product">
                         <div className="admin-product-cell">
                           <img
                             src={product?.image?.[0]?.url}
@@ -152,20 +152,20 @@ const AdminProducts = () => {
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Category">
                         <AdminStatusBadge tone="neutral">
                           {product.category || 'Uncategorized'}
                         </AdminStatusBadge>
                       </td>
-                      <td>{formatCurrency(product.price)}</td>
-                      <td>
+                      <td data-label="Price">{formatCurrency(product.price)}</td>
+                      <td data-label="Stock">
                         <AdminStatusBadge
                           tone={Number(product.stock || 0) <= 5 ? 'warning' : 'success'}
                         >
                           {product.stock || 0} units
                         </AdminStatusBadge>
                       </td>
-                      <td>
+                      <td data-label="Actions">
                         <div className="admin-table__actions">
                           <Link
                             className="admin-btn admin-btn--ghost"

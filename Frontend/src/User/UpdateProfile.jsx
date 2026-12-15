@@ -44,20 +44,27 @@ const UpdateProfile = () => {
   return (
     <>
       <PageTitle title="Update Profile" />
-      <div className="form-container container">
-        <div className="form-content">
-          <form className="form" onSubmit={onSubmit}>
-            <h2>Update Profile</h2>
-            <div className="input-group">
+      <div className="page-shell page-shell--narrow auth-page">
+        <div className="nova-card nova-card--pad auth-card">
+          <div className="auth-card-head">
+            <h2>Update profile</h2>
+            <p>Keep your account details current.</p>
+          </div>
+          <form className="auth-card-form" onSubmit={onSubmit}>
+            <div className="nova-field">
+              <label htmlFor="profile-name">Name</label>
               <input
+                id="profile-name"
                 value={form.name}
                 onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                 placeholder="Name"
                 required
               />
             </div>
-            <div className="input-group">
+            <div className="nova-field">
+              <label htmlFor="profile-email">Email</label>
               <input
+                id="profile-email"
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
@@ -65,7 +72,7 @@ const UpdateProfile = () => {
                 required
               />
             </div>
-            <button className="authBtn" disabled={saving}>
+            <button className="nova-btn nova-btn--block" disabled={saving}>
               {saving ? 'Updating...' : 'Update'}
             </button>
           </form>

@@ -62,43 +62,48 @@ const ResetPassword = () => {
   }, [error, resetPasswordSuccess, dispatch, navigate]);
 
   return (
-    <div className="form-container">
+    <div className="page-shell page-shell--narrow auth-page">
       {loading && <Loader />}
 
-      <div className="container">
-        <div className="form-content">
-          <form className="form" onSubmit={submitHandler}>
-            <h2>Reset Password</h2>
-
-            <div className="input-group">
-              <input
-                type="text"
-                name="resetToken"
-                placeholder="Enter 6-digit reset code"
-                value={resetToken}
-                onChange={changeHandler}
-              />
-            </div>
-
-            <div className="input-group">
-              <input
-                type="password"
-                name="newPassword"
-                placeholder="Enter new password"
-                value={newPassword}
-                onChange={changeHandler}
-              />
-            </div>
-
-            <button type="submit" className="authBtn">
-              Reset Password
-            </button>
-
-            <div className="form-links">
-              Password must contain uppercase, lowercase, number & symbol.
-            </div>
-          </form>
+      <div className="nova-card nova-card--pad auth-card">
+        <div className="auth-card-head">
+          <h2>Create a new password</h2>
+          <p>Enter the code from your email and choose a new password.</p>
         </div>
+
+        <form className="auth-card-form" onSubmit={submitHandler}>
+          <div className="nova-field">
+            <label htmlFor="reset-token">Reset code</label>
+            <input
+              id="reset-token"
+              type="text"
+              name="resetToken"
+              placeholder="Enter 6-digit reset code"
+              value={resetToken}
+              onChange={changeHandler}
+            />
+          </div>
+
+          <div className="nova-field">
+            <label htmlFor="reset-new-password">New password</label>
+            <input
+              id="reset-new-password"
+              type="password"
+              name="newPassword"
+              placeholder="Enter new password"
+              value={newPassword}
+              onChange={changeHandler}
+            />
+          </div>
+
+          <button type="submit" className="nova-btn nova-btn--block">
+            Reset Password
+          </button>
+
+          <p className="auth-hint">
+            Password must contain uppercase, lowercase, number &amp; symbol.
+          </p>
+        </form>
       </div>
     </div>
   );

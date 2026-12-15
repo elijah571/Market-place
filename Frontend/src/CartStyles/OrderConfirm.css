@@ -1,38 +1,29 @@
-.confirm-container {
-  margin: 1.5rem auto;
-  padding: 1.5rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
+/* =====================================================================
+   Order confirm (review before pay) — NOVA layout in the emerald theme.
+   Page scaffolding from novaTheme.css (.nova-page-head / .nova-card /
+   .nova-btn). This file styles the review tables. No purple/navy.
+   ===================================================================== */
 
-.confirm-header {
-  text-align: center;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  margin-bottom: 1.5rem;
-  color: var(--text-main);
+.confirm-container {
+  padding-top: clamp(1rem, 2vw, 2rem);
+  padding-bottom: 2rem;
 }
 
 .confirm-table-container {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.75rem;
 }
 
 .confirm-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
 }
 
 .confirm-table caption {
   text-align: left;
   font-weight: 700;
   font-size: 1.05rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
   color: var(--text-main);
   caption-side: top;
 }
@@ -40,17 +31,21 @@
 .confirm-table th,
 .confirm-table td {
   text-align: left;
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 0.5rem;
   border-bottom: 1px solid var(--border-color);
 }
 
+.confirm-table tbody tr:last-child th,
+.confirm-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .confirm-table thead th {
-  background: var(--bg-muted);
   font-weight: 700;
   color: var(--text-soft);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .confirm-table td {
@@ -58,45 +53,34 @@
   color: var(--text-main);
 }
 
+.confirm-table tbody th {
+  font-weight: 600;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
 .order-product-image {
   width: 52px;
   height: 52px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--bg-muted);
 }
 
 .proceed-button {
-  display: block;
-  margin: 1.5rem auto 0;
-  padding: 0.9rem 2rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #fff;
-  background: var(--primary-main);
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.proceed-button:hover {
-  background: var(--primary-dark);
-  transform: translateY(-1px);
+  justify-self: start;
 }
 
 @media (max-width: 640px) {
-  .confirm-container {
-    padding: 1.1rem;
-  }
-
   .confirm-table th,
   .confirm-table td {
-    padding: 0.7rem;
+    padding: 0.65rem 0.4rem;
     font-size: 0.85rem;
   }
 
   .proceed-button {
+    justify-self: stretch;
     width: 100%;
   }
 }

@@ -31,12 +31,17 @@ const ChangePassword = () => {
   return (
     <>
       <PageTitle title="Change Password" />
-      <div className="form-container container">
-        <div className="form-content">
-          <form className="form" onSubmit={onSubmit}>
-            <h2>Change Password</h2>
-            <div className="input-group">
+      <div className="page-shell page-shell--narrow auth-page">
+        <div className="nova-card nova-card--pad auth-card">
+          <div className="auth-card-head">
+            <h2>Change password</h2>
+            <p>Update your password to keep your account secure.</p>
+          </div>
+          <form className="auth-card-form" onSubmit={onSubmit}>
+            <div className="nova-field">
+              <label htmlFor="current-password">Current password</label>
               <input
+                id="current-password"
                 type="password"
                 placeholder="Current Password"
                 value={form.currentPassword}
@@ -44,8 +49,10 @@ const ChangePassword = () => {
                 required
               />
             </div>
-            <div className="input-group">
+            <div className="nova-field">
+              <label htmlFor="new-password">New password</label>
               <input
+                id="new-password"
                 type="password"
                 placeholder="New Password"
                 value={form.newPassword}
@@ -53,8 +60,10 @@ const ChangePassword = () => {
                 required
               />
             </div>
-            <div className="input-group">
+            <div className="nova-field">
+              <label htmlFor="confirm-password">Confirm password</label>
               <input
+                id="confirm-password"
                 type="password"
                 placeholder="Confirm Password"
                 value={form.confirmPassword}
@@ -62,7 +71,7 @@ const ChangePassword = () => {
                 required
               />
             </div>
-            <button className="authBtn" disabled={saving}>
+            <button className="nova-btn nova-btn--block" disabled={saving}>
               {saving ? 'Updating...' : 'Change Password'}
             </button>
           </form>

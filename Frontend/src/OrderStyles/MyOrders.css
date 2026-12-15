@@ -1,90 +1,69 @@
 .my-orders-container {
-  padding-top: 2rem;
+  padding-top: clamp(1rem, 2vw, 2rem);
 }
 
-.orders-page-header {
-  margin-bottom: 1.5rem;
+/* ----- Filter row ----- */
+.orders-filters {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 
-.my-orders-container input,
-.my-orders-container select {
+.orders-filters input,
+.orders-filters select {
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 0.75rem 0.9rem;
   background: var(--bg-card);
   color: var(--text-main);
   width: 100%;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.my-orders-container input:focus,
-.my-orders-container select:focus {
-  outline: none;
+.orders-filters input:focus,
+.orders-filters select:focus {
   border-color: var(--primary-main);
   box-shadow: 0 0 0 3px rgba(31, 122, 77, 0.12);
 }
 
-.table-responsive {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 0.5rem;
-  box-shadow: var(--shadow-sm);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.orders-table,
-.table-main {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 560px;
-}
-
-.orders-table th,
-.orders-table td,
-.table-main th,
-.table-main td {
-  text-align: left;
-  padding: 1rem 0.9rem;
-  border-bottom: 1px solid var(--border-color);
+/* ----- Table tweaks ----- */
+.orders-table td[data-label='Action'] .nova-btn {
   white-space: nowrap;
 }
 
-.orders-table th {
-  color: var(--text-soft);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.orders-table tbody tr:hover {
-  background: var(--bg-muted);
-}
-
-.order-link {
-  color: var(--primary-main);
-  font-weight: 700;
-}
-
-.my-orders-container button {
-  border: 1px solid var(--border-color);
-  background: var(--bg-card);
-  color: var(--text-main);
-  border-radius: 999px;
-  padding: 0.6rem 1.1rem;
-  font-weight: 600;
-}
-
-.my-orders-container button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+/* ----- Empty state ----- */
 .no-orders {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
   text-align: center;
-  box-shadow: var(--shadow-sm);
+}
+
+.no-order-message {
+  color: var(--text-soft);
+  margin: 0;
+}
+
+/* ----- Pagination ----- */
+.orders-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.orders-pagination-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .orders-table td[data-label='Action'] {
+    justify-content: flex-start;
+  }
+
+  .orders-table td[data-label='Action']::before {
+    display: none;
+  }
 }

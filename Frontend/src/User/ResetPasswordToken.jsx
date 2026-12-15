@@ -8,7 +8,7 @@ import {
 } from '../features/users/userSlice';
 import { toast } from 'react-toastify';
 import Loader from '../components/Loader';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const ResetPasswordToken = () => {
   const dispatch = useDispatch();
@@ -50,32 +50,39 @@ const ResetPasswordToken = () => {
   }, [error, resetTokenSent, resetUserId, dispatch, navigate]);
 
   return (
-    <div className="form-container">
+    <div className="page-shell page-shell--narrow auth-page">
       {loading && <Loader />}
 
-      <div className="container">
-        <div className="form-content">
-          <form className="form" onSubmit={submitHandler}>
-            <h2>Request Password Reset</h2>
-
-            <div className="input-group email-group">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <button type="submit" className="authBtn">
-              Send Reset Token
-            </button>
-
-            <div className="form-links">
-              Check your email for the 6-digit reset code.
-            </div>
-          </form>
+      <div className="nova-card nova-card--pad auth-card">
+        <div className="auth-card-head">
+          <h2>Forgot password?</h2>
+          <p>Enter your email and we&apos;ll send you a reset code.</p>
         </div>
+
+        <form className="auth-card-form" onSubmit={submitHandler}>
+          <div className="nova-field">
+            <label htmlFor="reset-email">Email</label>
+            <input
+              id="reset-email"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <button type="submit" className="nova-btn nova-btn--block">
+            Send Reset Token
+          </button>
+
+          <p className="auth-hint">
+            Check your email for the 6-digit reset code.
+          </p>
+
+          <p className="auth-form-links">
+            <Link to="/login">Back to login</Link>
+          </p>
+        </form>
       </div>
     </div>
   );

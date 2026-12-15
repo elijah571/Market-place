@@ -6,6 +6,29 @@ import '../../OrderStyles/MyOrders.css';
 import { accountService } from '../../services/account.service';
 import { formatCurrency, formatDate, sentenceCase } from '../../utils/formatters';
 
+const orderStatusChip = (status) => {
+  switch (String(status)) {
+    case 'Delivered':
+      return 'nova-chip--success';
+    case 'Cancelled':
+      return 'nova-chip--danger';
+    case 'Shipped':
+      return 'nova-chip--info';
+    case 'Processing':
+      return 'nova-chip--warning';
+    default:
+      return 'nova-chip--muted';
+  }
+};
+
+const paymentChip = (status) => {
+  const value = String(status).toLowerCase();
+  if (value === 'paid') return 'nova-chip--success';
+  if (value === 'failed') return 'nova-chip--danger';
+  if (value === 'refunded') return 'nova-chip--info';
+  return 'nova-chip--warning';
+};
+
 const MyOrders = () => {
   const [loading, setLoading] = useState(true);
   const [orders, setOrders] = useState([]);
@@ -46,21 +69,14 @@ const MyOrders = () => {
   return (
     <>
       <PageTitle title="My Orders" />
-      <div className="my-orders-container page-shell">
-        <div className="orders-page-header">
-          <div>
-            <p className="orders-kicker">Orders</p>
-            <h1>Track your purchase history</h1>
-          </div>
+      <div className="my-orders-container page-shell page-stack">
+        <div className="nova-page-head">
+          <p className="nova-eyebrow">Orders</p>
+          <h1>Every order you&apos;ve placed</h1>
+          <p>Search, filter and follow each purchase from payment to doorstep.</p>
         </div>
-        <div
-          style={{
-            display: 'grid',
-            gap: '0.75rem',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            marginBottom: '1.5rem',
-          }}
-        >
+
+        <div className="orders-filters">
           <input
             placeholder="Search item or promo"
             value={filters.search}
@@ -106,15 +122,16 @@ const MyOrders = () => {
             <option value="Refunded">Refunded</option>
           </select>
         </div>
+
         {loading ? (
           <p>Loading orders...</p>
         ) : orders.length === 0 ? (
-          <div className="no-orders">
-            <p className="no-order-message">No orders yet</p>
+          <div className="nova-card nova-card--pad no-orders">
+            <p className="no-order-message">You haven&apos;t placed any orders yet.</p>
           </div>
         ) : (
-          <div className="table-responsive">
-            <table className="orders-table">
+          <div className="nova-table-wrap">
+            <table className="nova-table orders-table">
               <thead>
                 <tr>
                   <th>Order ID</th>
@@ -128,14 +145,22 @@ const MyOrders = () => {
               <tbody>
                 {orders.map((order) => (
                   <tr key={order._id}>
-                    <td>#{order._id.slice(-8)}</td>
-                    <td>{sentenceCase(order.orderStatus)}</td>
-                    <td>{sentenceCase(order.paymentInfo?.status || 'Pending')}</td>
-                    <td>{formatCurrency(order.totalPrice)}</td>
-                    <td>{formatDate(order.createdAt)}</td>
-                    <td>
-                      <Link className="order-link" to={`/orders/${order._id}`}>
-                        Details
+                    <td data-label="Order ID">#{order._id.slice(-8)}</td>
+                    <td data-label="Status">
+                      <span className={`nova-chip ${orderStatusChip(order.orderStatus)}`}>
+                        {sentenceCase(order.orderStatus)}
+                      </span>
+                    </td>
+                    <td data-label="Payment">
+                      <span className={`nova-chip ${paymentChip(order.paymentInfo?.status || 'Pending')}`}>
+                        {sentenceCase(order.paymentInfo?.status || 'Pending')}
+                      </span>
+                    </td>
+                    <td data-label="Total">{formatCurrency(order.totalPrice)}</td>
+                    <td data-label="Date">{formatDate(order.createdAt)}</td>
+                    <td data-label="Action">
+                      <Link className="nova-btn nova-btn--ghost nova-btn--sm" to={`/orders/${order._id}`}>
+                        View details
                       </Link>
                     </td>
                   </tr>
@@ -144,22 +169,16 @@ const MyOrders = () => {
             </table>
           </div>
         )}
+
         {!loading && meta.totalPage > 1 ? (
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginTop: '1.5rem',
-              gap: '1rem',
-            }}
-          >
+          <div className="orders-pagination">
             <span>
               Page {meta.page || filters.page} of {meta.totalPage} {meta.total ? `(${meta.total} orders)` : ''}
             </span>
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div className="orders-pagination-actions">
               <button
                 type="button"
+                className="nova-btn nova-btn--ghost nova-btn--sm"
                 disabled={(meta.page || filters.page) <= 1}
                 onClick={() =>
                   setFilters((prev) => ({ ...prev, page: Math.max(1, prev.page - 1) }))
@@ -169,6 +188,7 @@ const MyOrders = () => {
               </button>
               <button
                 type="button"
+                className="nova-btn nova-btn--ghost nova-btn--sm"
                 disabled={(meta.page || filters.page) >= (meta.totalPage || 1)}
                 onClick={() =>
                   setFilters((prev) => ({

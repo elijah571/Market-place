@@ -26,25 +26,18 @@ const CartLineItem = ({
 
       <div className="cart-item-main">
         <div className="cart-item-copy">
-          <div className="cart-item-header">
-            <div>
-              <p className="cart-item-label">In your cart</p>
-              <Link
-                to={`/product/${item.productId || item.product}`}
-                className="cart-item-name-link"
-                id={`cart-item-${cartKey}`}
-              >
-                {item.name}
-              </Link>
-            </div>
-            <strong className="item-total">{formatCurrency(item.price * item.quantity)}</strong>
-          </div>
-
+          <Link
+            to={`/product/${item.productId || item.product}`}
+            className="cart-item-name-link"
+            id={`cart-item-${cartKey}`}
+          >
+            {item.name}
+          </Link>
           <div className="cart-item-meta">
-            <span className="item-price">{formatCurrency(item.price)} each</span>
-            {variantLabel ? <span className="cart-item-chip">{variantLabel}</span> : null}
-            <span className="cart-item-chip cart-item-chip--muted">{stockStatus}</span>
+            {variantLabel ? <span className="nova-chip">{variantLabel}</span> : null}
+            <span className="nova-chip nova-chip--muted">{stockStatus}</span>
           </div>
+          <span className="item-price">{formatCurrency(item.price)} each</span>
         </div>
 
         <div className="cart-item-controls">
@@ -75,7 +68,8 @@ const CartLineItem = ({
             </button>
           </div>
 
-          <div className="item-actions">
+          <div className="cart-item-end">
+            <strong className="item-total">{formatCurrency(item.price * item.quantity)}</strong>
             <button
               type="button"
               className="remove-item-btn"

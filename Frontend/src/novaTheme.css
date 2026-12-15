@@ -1,0 +1,322 @@
+/* =====================================================================
+   NOVA-style layout system, rendered in the existing emerald theme.
+   Layout/structure is inspired by the NOVA design direction; all colour
+   comes from the emerald tokens already defined in index.css.
+   Reusable primitives shared by every redesigned page.
+   ===================================================================== */
+
+:root {
+  --nova-ink: var(--secondary-main);        /* dark emerald panels */
+  --nova-ink-soft: #1d4536;
+  --nova-on-ink: #eaf4ee;
+  --nova-on-ink-dim: #a9c6b7;
+  --nova-tile-a: var(--primary-soft);
+  --nova-tile-b: #fbe8e2;
+  --nova-tile-c: #e4f3ea;
+  --nova-tile-d: var(--hero-cream);
+  --nova-tile-e: #e6edfb;
+  --nova-shadow: 0 18px 48px rgba(20, 51, 42, 0.1);
+}
+
+/* ----- Section scaffolding ----- */
+.nova-section {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.nova-section + .nova-section {
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+.nova-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nova-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-main);
+  margin: 0;
+}
+.nova-section-title {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+.nova-section-sub {
+  color: var(--text-soft);
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+.nova-link {
+  color: var(--primary-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.nova-link:hover { color: var(--primary-dark); }
+
+/* ----- Buttons ----- */
+.nova-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: var(--primary-main);
+  color: #fff;
+  box-shadow: var(--button-shadow-primary);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-align: center;
+}
+.nova-btn:hover { background: var(--primary-dark); box-shadow: var(--button-shadow-primary-hover); transform: translateY(-1px); }
+.nova-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
+.nova-btn--block { width: 100%; }
+.nova-btn--dark { background: var(--nova-ink); box-shadow: none; }
+.nova-btn--dark:hover { background: var(--nova-ink-soft); }
+.nova-btn--ghost {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+.nova-btn--ghost:hover { background: var(--bg-muted); border-color: var(--primary-main); color: var(--primary-dark); }
+.nova-btn--sm { padding: 0.55rem 1rem; font-size: 0.85rem; }
+
+/* ----- Cards / surfaces ----- */
+.nova-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.nova-card--pad { padding: clamp(1.1rem, 2vw, 1.75rem); }
+
+/* ----- Chips / badges ----- */
+.nova-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.nova-chip--success { background: #e3f4e9; color: #1f8a4c; }
+.nova-chip--warning { background: #fdf0d8; color: #9a6a12; }
+.nova-chip--danger  { background: #fbe4e2; color: #c23b2e; }
+.nova-chip--info    { background: var(--nova-tile-e); color: #3a4a7a; }
+.nova-chip--muted   { background: var(--bg-muted); color: var(--text-soft); }
+
+/* ----- Editorial hero ----- */
+.nova-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  overflow: hidden;
+}
+.nova-hero-copy h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.04;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0.5rem 0 0;
+}
+.nova-hero-copy h1 .nova-accent { color: var(--primary-main); display: block; }
+.nova-hero-copy p { color: var(--text-soft); margin: 1rem 0 1.75rem; max-width: 46ch; font-size: 1rem; }
+.nova-hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.nova-hero-visual {
+  min-height: clamp(220px, 32vw, 360px);
+  border-radius: var(--radius-lg);
+  background: var(--nova-tile-a) var(--hero-image, none) center/cover no-repeat;
+  position: relative;
+}
+.nova-hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% 10% auto;
+  width: 44%;
+  height: 58%;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* ----- Dark feature panel (used for auth left / promos) ----- */
+.nova-ink-panel {
+  background: var(--nova-ink);
+  color: var(--nova-on-ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+}
+.nova-ink-panel h1, .nova-ink-panel h2 { color: #fff; }
+.nova-ink-panel .nova-accent { color: #8fd3ad; }
+.nova-ink-panel p { color: var(--nova-on-ink-dim); }
+
+/* ----- Mood / collection cards ----- */
+.nova-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.nova-tile {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nova-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.nova-tile-icon {
+  width: 84px; height: 84px; flex: none;
+  border-radius: var(--radius-sm);
+  display: grid; place-items: center;
+  background: var(--nova-tile-a);
+  color: var(--nova-ink);
+}
+.nova-tile:nth-child(5n+2) .nova-tile-icon { background: var(--nova-tile-b); }
+.nova-tile:nth-child(5n+3) .nova-tile-icon { background: var(--nova-tile-c); }
+.nova-tile:nth-child(5n+4) .nova-tile-icon { background: var(--nova-tile-d); }
+.nova-tile:nth-child(5n+5) .nova-tile-icon { background: var(--nova-tile-e); }
+.nova-tile h3 { font-size: 1.02rem; margin: 0 0 0.3rem; color: var(--text-main); }
+.nova-tile p { font-size: 0.85rem; color: var(--text-soft); margin: 0 0 0.5rem; }
+
+/* ----- Product grid (cards styled per-component) ----- */
+.nova-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+/* ----- Two-column: content + sticky summary ----- */
+.nova-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+.nova-summary {
+  position: sticky;
+  top: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  display: grid;
+  gap: 0.9rem;
+}
+.nova-summary h3 { margin: 0; font-size: 1.15rem; }
+.nova-summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; color: var(--text-soft); }
+.nova-summary-row strong { color: var(--text-main); }
+.nova-summary-total { display: flex; justify-content: space-between; align-items: center; padding-top: 0.9rem; border-top: 1px solid var(--border-color); }
+.nova-summary-total span { font-size: 1rem; font-weight: 600; }
+.nova-summary-total strong { font-size: 1.4rem; }
+
+/* ----- Stepper ----- */
+.nova-steps { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; color: var(--text-soft); font-size: 0.9rem; }
+.nova-steps .nova-step { display: inline-flex; align-items: center; gap: 0.4rem; }
+.nova-steps .nova-step-index { font-weight: 700; color: var(--text-soft); }
+.nova-steps .nova-step.is-active { color: var(--text-main); }
+.nova-steps .nova-step.is-active .nova-step-index { color: var(--primary-main); }
+.nova-steps .nova-step-sep { color: var(--border-color); }
+
+/* ----- Timeline ----- */
+.nova-timeline { display: grid; gap: 0; }
+.nova-timeline-item { display: grid; grid-template-columns: 24px 1fr; gap: 0.85rem; position: relative; padding-bottom: 1.5rem; }
+.nova-timeline-item:last-child { padding-bottom: 0; }
+.nova-timeline-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--bg-muted); border: 2px solid var(--border-color); margin-top: 2px; z-index: 1; }
+.nova-timeline-item.is-done .nova-timeline-dot { background: var(--primary-main); border-color: var(--primary-main); }
+.nova-timeline-item:not(:last-child)::before {
+  content: ""; position: absolute; left: 7px; top: 18px; bottom: 0; width: 2px; background: var(--border-color);
+}
+.nova-timeline-item.is-done:not(:last-child)::before { background: var(--primary-main); }
+.nova-timeline-item h4 { margin: 0; font-size: 0.95rem; color: var(--text-main); }
+.nova-timeline-item span { font-size: 0.85rem; color: var(--text-soft); }
+
+/* ----- Stat cards ----- */
+.nova-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.nova-stat { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+.nova-stat-label { font-size: 0.8rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+.nova-stat-value { font-size: 1.9rem; font-weight: 700; color: var(--text-main); margin: 0.35rem 0 0; }
+.nova-stat-delta { font-size: 0.82rem; font-weight: 600; color: var(--success); }
+.nova-stat-delta.is-down { color: var(--danger); }
+
+/* ----- Data table ----- */
+.nova-table-wrap { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.nova-table { width: 100%; border-collapse: collapse; }
+.nova-table thead th {
+  background: var(--nova-ink);
+  color: var(--nova-on-ink);
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+}
+.nova-table tbody td { padding: 0.9rem 1rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-main); vertical-align: middle; }
+.nova-table tbody tr:hover { background: var(--bg-muted); }
+
+/* ----- Form fields ----- */
+.nova-field { display: grid; gap: 0.4rem; }
+.nova-field label { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
+.nova-field input, .nova-field select, .nova-field textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nova-field input:focus, .nova-field select:focus, .nova-field textarea:focus {
+  border-color: var(--primary-main);
+  box-shadow: 0 0 0 3px rgba(31, 122, 77, 0.12);
+}
+.nova-field-error { color: var(--danger); font-size: 0.78rem; }
+.nova-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ----- Page header ----- */
+.nova-page-head { display: grid; gap: 0.3rem; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.nova-page-head h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; margin: 0; color: var(--text-main); }
+.nova-page-head p { color: var(--text-soft); margin: 0; }
+
+/* ----- Responsive ----- */
+@media (max-width: 960px) {
+  .nova-hero { grid-template-columns: 1fr; }
+  .nova-hero-visual { order: -1; }
+  .nova-split { grid-template-columns: 1fr; }
+  .nova-summary { position: static; }
+  .nova-form-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nova-table thead { display: none; }
+  .nova-table tbody td { display: flex; justify-content: space-between; gap: 1rem; border: none; padding: 0.5rem 1rem; }
+  .nova-table tbody tr { display: block; border-top: 1px solid var(--border-color); padding: 0.6rem 0; }
+  .nova-table tbody td::before { content: attr(data-label); font-weight: 700; color: var(--text-soft); font-size: 0.75rem; text-transform: uppercase; }
+}

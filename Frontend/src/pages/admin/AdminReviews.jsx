@@ -85,12 +85,12 @@ const AdminReviews = () => {
                   <tbody>
                     {products.map((product) => (
                       <tr key={product._id}>
-                        <td>
+                        <td data-label="Product">
                           <p className="admin-table__primary">{product.name}</p>
                         </td>
-                        <td>{product.numOfReviews || 0}</td>
-                        <td>{product.rating || 0}</td>
-                        <td>
+                        <td data-label="Reviews">{product.numOfReviews || 0}</td>
+                        <td data-label="Rating">{product.rating || 0}</td>
+                        <td data-label="Action">
                           <button
                             className="admin-btn admin-btn--primary"
                             onClick={() => loadReviews(product)}

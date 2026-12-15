@@ -123,57 +123,57 @@ const Cart = () => {
   return (
     <>
       <PageTitle title="Cart" />
-      <div className="cart-page page-shell">
-        <section className="cart-items">
-          <div className="cart-title-row">
-            <div>
-              <p className="cart-kicker">Cart</p>
-              <h2 className="cart-items-heading">Review your basket before checkout</h2>
-              <p className="cart-subtitle">
-                Your cart updates instantly and stays available across refreshes and routes.
-              </p>
+      <div className="cart-page page-shell page-stack">
+        <div className="nova-page-head">
+          <p className="nova-eyebrow">Your bag</p>
+          <h1>Review your items before checkout</h1>
+          <p>Quantities and prices stay in sync across refreshes and devices.</p>
+        </div>
+        <div className="cart-split nova-split">
+          <section className="cart-items">
+            <div className="cart-items-bar">
+              <h2 className="cart-items-heading">Items in your bag</h2>
+              <span className="nova-chip nova-chip--muted">
+                {syncing ? 'Syncing...' : `${itemCount} items`}
+              </span>
             </div>
-            <span className="cart-items-count">
-              {syncing ? 'Syncing...' : `${itemCount} items`}
-            </span>
-          </div>
-          {cartIssues.length > 0 ? (
-            <div className="cart-feedback-stack">
-              {cartIssues.map((issue) => (
-                <div key={`${issue.code}-${issue.product || 'global'}`} className="cart-alert-row">
-                  <span>{issue.message}</span>
-                </div>
-              ))}
-            </div>
-          ) : null}
-          {lastError ? (
-            <div className="cart-feedback-stack">
-              <div className="cart-alert-row cart-alert-row--error">
-                <span>{lastError}</span>
+            {cartIssues.length > 0 ? (
+              <div className="cart-feedback-stack">
+                {cartIssues.map((issue) => (
+                  <div key={`${issue.code}-${issue.product || 'global'}`} className="cart-alert-row">
+                    <span>{issue.message}</span>
+                  </div>
+                ))}
               </div>
+            ) : null}
+            {lastError ? (
+              <div className="cart-feedback-stack">
+                <div className="cart-alert-row cart-alert-row--error">
+                  <span>{lastError}</span>
+                </div>
+              </div>
+            ) : null}
+            <div className="cart-card-list nova-card nova-card--pad">
+              {items.map((item) => {
+                const cartKey = cartSelectors.getItemKey(item);
+                return (
+                  <CartLineItem
+                    key={cartKey}
+                    item={item}
+                    cartKey={cartKey}
+                    syncing={syncing}
+                    onDecrease={() => handleQuantity(cartKey, item.quantity - 1, item.stock)}
+                    onIncrease={() => handleQuantity(cartKey, item.quantity + 1, item.stock)}
+                    onRemove={() => {
+                      dispatch(removeFromCart(cartKey));
+                      queueSync();
+                    }}
+                  />
+                );
+              })}
             </div>
-          ) : null}
-          <div className="cart-card-list">
-            {items.map((item) => {
-              const cartKey = cartSelectors.getItemKey(item);
-              return (
-                <CartLineItem
-                  key={cartKey}
-                  item={item}
-                  cartKey={cartKey}
-                  syncing={syncing}
-                  onDecrease={() => handleQuantity(cartKey, item.quantity - 1, item.stock)}
-                  onIncrease={() => handleQuantity(cartKey, item.quantity + 1, item.stock)}
-                  onRemove={() => {
-                    dispatch(removeFromCart(cartKey));
-                    queueSync();
-                  }}
-                />
-              );
-            })}
-          </div>
-        </section>
-        <CartSummaryPanel
+          </section>
+          <CartSummaryPanel
           itemCount={itemCount}
           subtotal={subtotal}
           shippingPrice={shippingPrice}
@@ -198,6 +198,7 @@ const Cart = () => {
           lastSyncedAt={lastSyncedAt}
           isAuthenticated={isAuthenticated}
         />
+        </div>
       </div>
     </>
   );

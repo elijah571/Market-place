@@ -1,84 +1,90 @@
+/* Product detail + reviews (NOVA arrangement, emerald theme). */
+
 .product-details-container {
   padding-top: 2rem;
 }
 
+/* ----- Top two-column ----- */
 .product-detail-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
 }
 
 .product-image-container {
   position: sticky;
   top: 6.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.product-detail-image-frame {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .product-detail-image {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  background: var(--bg-muted);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
 }
 
 .product-thumbnail-row {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
 .product-thumbnail-btn {
   border: 1px solid var(--border-color);
-  background: var(--bg-muted);
-  border-radius: 14px;
-  padding: 0.35rem;
-  transition: border-color 0.2s ease;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem;
+  transition: border-color 0.15s ease;
 }
 
 .product-thumbnail-btn img {
-  width: 4rem;
-  height: 4rem;
+  width: 3.75rem;
+  height: 3.75rem;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: calc(var(--radius-sm) - 4px);
 }
 
 .product-thumbnail-btn.active {
   border-color: var(--primary-main);
   border-width: 2px;
+  padding: calc(0.3rem - 1px);
 }
 
+/* ----- Info column ----- */
 .product-info {
   display: grid;
   gap: 1rem;
+  align-content: start;
+}
+
+.product-detail-kicker {
+  margin: 0;
 }
 
 .product-info h2 {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   line-height: 1.1;
-}
-
-.product-detail-kicker {
-  color: var(--text-soft);
-  font-size: 0.82rem;
-}
-
-.product-description,
-.review-comment,
-.review-name,
-.quantity-label {
-  color: var(--text-soft);
-  line-height: 1.6;
+  color: var(--text-main);
 }
 
 .product-price {
   font-size: 2rem;
   font-weight: 800;
   color: var(--text-main);
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border-color);
+}
+
+.product-description {
+  color: var(--text-soft);
+  line-height: 1.6;
 }
 
 .product-rating,
@@ -86,24 +92,32 @@
 .variant-options,
 .stock-status {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.6rem;
   align-items: center;
   flex-wrap: wrap;
 }
 
 .variant-section {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
+}
+
+.quantity-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
 }
 
 .quantity-button {
   border: 1px solid var(--border-color);
   border-radius: 999px;
-  padding: 0.7rem 1.1rem;
+  padding: 0.55rem 1rem;
   background: var(--bg-card);
   color: var(--text-main);
   font-weight: 600;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .quantity-button:hover {
@@ -117,16 +131,20 @@
   color: #fff;
 }
 
+.active-variant:hover {
+  color: #fff;
+}
+
 .quantity-controls {
   background: var(--bg-muted);
   border-radius: 999px;
-  padding: 0.3rem;
+  padding: 0.3rem 0.5rem;
   width: fit-content;
   gap: 0.35rem;
 }
 
 .quantity-controls .quantity-label {
-  padding-left: 0.75rem;
+  padding-left: 0.5rem;
   padding-right: 0.25rem;
 }
 
@@ -139,139 +157,125 @@
   color: var(--text-main);
 }
 
-.stock-status .in-stock {
-  color: var(--success);
-  font-weight: 600;
-}
-
-.stock-status .out-of-stock {
-  color: var(--danger);
-  font-weight: 600;
-}
-
-/* Buy Now / Add to Cart */
+/* ----- Buy row ----- */
 .product-buy-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
 }
 
-.buy-now-btn,
-.add-to-cart-btn {
-  border-radius: 999px;
-  padding: 0.95rem 1.2rem;
-  font-weight: 700;
-  font-size: 1rem;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease, box-shadow 0.2s ease;
+.product-trust-line {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
 }
 
-.buy-now-btn {
-  border: 1px solid var(--primary-main);
-  background: var(--primary-main);
-  color: #fff;
-  box-shadow: var(--button-shadow-primary);
+/* ----- Reviews ----- */
+.reviews-container {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.buy-now-btn:hover:not(:disabled) {
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
-  transform: translateY(-1px);
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
 }
 
-.add-to-cart-btn {
-  border: 1px solid var(--secondary-main);
-  background: transparent;
-  color: var(--secondary-main);
+.reviews-summary {
+  display: grid;
+  gap: 0.6rem;
+  position: sticky;
+  top: 6.5rem;
 }
 
-.add-to-cart-btn:hover:not(:disabled) {
-  background: var(--secondary-main);
-  color: #fff;
-  transform: translateY(-1px);
+.reviews-summary-score {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-main);
 }
 
-.buy-now-btn:disabled,
-.add-to-cart-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.submit-review-btn {
-  border: none;
-  border-radius: 999px;
-  padding: 0.85rem 1.2rem;
-  background: var(--primary-main);
-  color: #fff;
-  font-weight: 700;
-  justify-self: start;
-}
-
-.quantity-value,
-.review-input {
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 0.9rem 1rem;
-  background: var(--bg-card);
-}
-
-.review-input {
-  width: 100%;
-  min-height: 140px;
+.reviews-summary-count {
+  color: var(--text-soft);
+  font-size: 0.9rem;
 }
 
 .review-form {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin-top: 0.75rem;
-  padding-top: 1.25rem;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--border-color);
 }
 
-/* Delivery / benefit info cards */
-.product-benefits-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-}
-
-.product-benefits-grid article {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 1rem;
-  display: grid;
-  gap: 0.3rem;
-}
-
-.product-benefits-grid strong {
+.review-form h4 {
+  font-size: 1rem;
   color: var(--text-main);
 }
 
-.product-benefits-grid span {
-  color: var(--text-soft);
-  font-size: 0.88rem;
-  line-height: 1.5;
+.review-input {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.reviews-container {
-  margin-top: 1.5rem;
+.review-input:focus {
+  border-color: var(--primary-main);
+  box-shadow: 0 0 0 3px rgba(31, 122, 77, 0.12);
+}
+
+.submit-review-btn {
+  justify-self: start;
+}
+
+.reviews-list {
   display: grid;
   gap: 1rem;
-}
-
-.product-recommendations-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.25rem;
+  align-content: start;
 }
 
 .review-item {
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 1rem;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.5rem;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.review-name {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.review-comment {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.reviews-empty {
+  color: var(--text-soft);
+}
+
+/* ----- Recommendations ----- */
+.product-recommendations-grid {
+  align-items: stretch;
 }
 
 @media (max-width: 900px) {
@@ -282,16 +286,18 @@
   .product-image-container {
     position: static;
   }
-}
 
-@media (max-width: 520px) {
-  .product-buy-row,
-  .product-benefits-grid {
+  .reviews-layout {
     grid-template-columns: 1fr;
   }
 
-  .product-recommendations-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+  .reviews-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-buy-row {
+    grid-template-columns: 1fr;
   }
 }

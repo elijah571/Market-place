@@ -36,13 +36,15 @@ const AuthShell = ({
   return (
     <div className="auth-shell">
       <section
-        className="auth-shell-panel"
+        className="auth-shell-panel nova-ink-panel"
         style={{ '--auth-image': `url(${randomBackground})` }}
       >
         <div className="auth-shell-copy">
-          <p>{eyebrow}</p>
-          <h1>{title}</h1>
-          <span>{description}</span>
+          <p className="nova-eyebrow">{eyebrow}</p>
+          <h1>
+            Marketplace <span className="nova-accent">{title}</span>
+          </h1>
+          <p>{description}</p>
         </div>
         <div className="auth-shell-highlights">
           {highlights.map((item) => {

@@ -195,7 +195,7 @@ const AdminUpdateOrder = () => {
               <tbody>
                 {order.orderItems.map((item) => (
                   <tr key={`${item.product}-${item.variantId || ''}`}>
-                    <td>
+                    <td data-label="Item">
                       <div className="admin-product-cell">
                         <img src={item.image} alt={item.name} className="order-item-image" />
                         <div>
@@ -203,7 +203,7 @@ const AdminUpdateOrder = () => {
                         </div>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Variant">
                       {item.selectedColor || item.selectedSize ? (
                         <span className="admin-table__secondary">
                           {item.selectedColor || 'Default'} / {item.selectedSize || 'Default'}
@@ -212,8 +212,8 @@ const AdminUpdateOrder = () => {
                         <span className="admin-table__secondary">Default item</span>
                       )}
                     </td>
-                    <td>{item.quantity}</td>
-                    <td>{formatCurrency(item.price)}</td>
+                    <td data-label="Qty">{item.quantity}</td>
+                    <td data-label="Price">{formatCurrency(item.price)}</td>
                   </tr>
                 ))}
               </tbody>
