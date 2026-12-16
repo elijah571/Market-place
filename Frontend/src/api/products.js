@@ -10,8 +10,10 @@ export const buildProductParams = (filters = {}) => {
   if (filters.subcategory) params.subcategory = filters.subcategory;
   if (filters.brand) params.brand = filters.brand;
   if (filters.sort) params.sort = filters.sort;
-  if (filters.page) params.page = filters.page;
-  if (filters.limit) params.limit = filters.limit;
+  // Always send page/limit — the API applies a non-1 default page when omitted,
+  // which would return an empty slice of the catalog.
+  params.page = filters.page || 1;
+  params.limit = filters.limit || 12;
   if (filters.priceMin != null && filters.priceMin !== '') params['price[gte]'] = filters.priceMin;
   if (filters.priceMax != null && filters.priceMax !== '') params['price[lte]'] = filters.priceMax;
   if (filters.ratingMin != null && filters.ratingMin !== '')
