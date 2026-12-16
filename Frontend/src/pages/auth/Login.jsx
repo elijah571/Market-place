@@ -6,7 +6,7 @@ import VisibilityRounded from '@mui/icons-material/VisibilityRounded';
 import VisibilityOffRounded from '@mui/icons-material/VisibilityOffRounded';
 import { useLogin } from '../../api/auth';
 import { useMergeCart } from '../../api/cart';
-import { setUser, selectIsAuthenticated } from '../../features/auth/authSlice';
+import { setUser, selectIsAuthenticated, selectIsAdmin } from '../../features/auth/authSlice';
 import {
   selectCartItems,
   selectPromoCode,
@@ -23,6 +23,7 @@ export default function Login() {
   const mergeCart = useMergeCart();
 
   const isAuthenticated = useSelector(selectIsAuthenticated);
+  const isAdmin = useSelector(selectIsAdmin);
   const cartItems = useSelector(selectCartItems);
   const promoCode = useSelector(selectPromoCode);
 
@@ -30,11 +31,17 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const from = location.state?.from || '/';
+  const from = location.state?.from || '';
+
+  // Send each role to the right place: admins manage the app, shoppers browse.
+  const destinationFor = (user) => {
+    if (user?.role === 'admin') return from && from.startsWith('/admin') ? from : '/admin';
+    return from || '/';
+  };
 
   useEffect(() => {
-    if (isAuthenticated) navigate('/', { replace: true });
-  }, [isAuthenticated, navigate]);
+    if (isAuthenticated) navigate(isAdmin ? '/admin' : '/', { replace: true });
+  }, [isAuthenticated, isAdmin, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,7 +57,7 @@ export default function Login() {
       }
 
       qc.invalidateQueries();
-      navigate(from, { replace: true });
+      navigate(destinationFor(data.user), { replace: true });
     } catch {
       /* server error surfaced via login.error below */
     }

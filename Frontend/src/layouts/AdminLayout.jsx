@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import MenuRounded from '@mui/icons-material/MenuRounded';
+import StorefrontRounded from '@mui/icons-material/StorefrontRounded';
 import { LogoMark } from '../components/Logo';
 import { selectUser } from '../features/auth/authSlice';
 import { useSignOut } from '../hooks/useSignOut';
@@ -38,6 +39,15 @@ function SidebarContent({ user, onSignOut }) {
           </NavLink>
         ))}
       </nav>
+      <div className="px-3 pb-2">
+        <Link
+          to="/"
+          className="flex items-center gap-2 rounded-[8px] px-3 py-2 text-[14px] font-semibold text-white/75 hover:bg-white/10 hover:text-white"
+        >
+          <StorefrontRounded style={{ fontSize: 18 }} />
+          Back to store
+        </Link>
+      </div>
       <div className="border-t border-white/10 px-5 py-4 text-[12.5px]">
         <p className="font-semibold">{user?.name || 'Admin'} · Admin</p>
         <button type="button" onClick={onSignOut} className="mt-1 text-white/60 hover:text-white">

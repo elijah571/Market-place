@@ -1,6 +1,9 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import SpaceDashboardRounded from '@mui/icons-material/SpaceDashboardRounded';
 import StorefrontHeader from '../components/layout/StorefrontHeader';
 import MobileTabBar from '../components/layout/MobileTabBar';
+import { selectIsAdmin } from '../features/auth/authSlice';
 import { useSignOut } from '../hooks/useSignOut';
 
 const links = [
@@ -15,6 +18,7 @@ const links = [
 
 export default function AccountLayout() {
   const signOut = useSignOut();
+  const isAdmin = useSelector(selectIsAdmin);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -22,6 +26,15 @@ export default function AccountLayout() {
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-8 px-4 pb-24 pt-6 sm:px-6 md:pb-10">
         <aside className="hidden w-52 shrink-0 md:block">
           <nav className="sticky top-20 space-y-1">
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                className="mb-2 flex items-center gap-2 rounded-[8px] bg-brand px-3 py-2 text-[14px] font-semibold text-white hover:bg-brand/90"
+              >
+                <SpaceDashboardRounded style={{ fontSize: 18 }} />
+                Admin dashboard
+              </Link>
+            ) : null}
             {links.map((link) => (
               <NavLink
                 key={link.to}
