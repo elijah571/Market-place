@@ -119,11 +119,18 @@ apiClient.interceptors.response.use(
     if (status === 401 && !originalRequest?._retry && !isRefreshRequest) {
       originalRequest._retry = true;
 
+      const hadToken = Boolean(accessToken);
+
       try {
         await refreshAccessToken();
         return apiClient(originalRequest);
       } catch (refreshError) {
         clearAccessToken();
+        // Only surface the "session expired" dialog if the user had been
+        // signed in — a silent 401 for a guest should not interrupt them.
+        if (hadToken && typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('kasuwa:session-expired'));
+        }
         return Promise.reject(refreshError);
       }
     }

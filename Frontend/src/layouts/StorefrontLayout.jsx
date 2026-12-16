@@ -1,18 +1,17 @@
-import React from 'react';
 import { Outlet } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import StorefrontHeader from '../components/layout/StorefrontHeader';
+import MobileTabBar from '../components/layout/MobileTabBar';
+import Footer from '../components/layout/Footer';
 
-const StorefrontLayout = () => {
+export default function StorefrontLayout() {
   return (
-    <div className="app-shell">
-      <Navbar />
-      <main className="app-main app-main--storefront">
+    <div className="flex min-h-screen flex-col">
+      <StorefrontHeader />
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-10">
         <Outlet />
       </main>
       <Footer />
+      <MobileTabBar />
     </div>
   );
-};
-
-export default StorefrontLayout;
+}

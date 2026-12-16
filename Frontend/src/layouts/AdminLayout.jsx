@@ -1,79 +1,87 @@
-import React from 'react';
+import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import { adminNavigation, adminQuickLinks } from '../components/admin/adminNavigation';
-import '../AdminStyles/AdminLayout.css';
+import { useSelector } from 'react-redux';
+import MenuRounded from '@mui/icons-material/MenuRounded';
+import { LogoMark } from '../components/Logo';
+import { selectUser } from '../features/auth/authSlice';
+import { useSignOut } from '../hooks/useSignOut';
 
-const AdminLayout = () => {
+const links = [
+  { to: '/admin', label: 'Dashboard', end: true },
+  { to: '/admin/products', label: 'Products' },
+  { to: '/admin/orders', label: 'Orders' },
+  { to: '/admin/abandoned-carts', label: 'Abandoned carts' },
+  { to: '/admin/users', label: 'Users' },
+  { to: '/admin/system-status', label: 'System status' },
+];
+
+function SidebarContent({ user, onSignOut }) {
   return (
-    <div className="app-shell app-shell--admin">
-      <Navbar />
-      <main className="app-main app-main--admin">
-        <div className="admin-layout page-shell">
-          <aside className="admin-sidebar" aria-label="Admin navigation">
-            <div className="admin-sidebar__intro">
-              <p className="admin-sidebar__eyebrow">Marketplace / Ops</p>
-              <h1 className="admin-sidebar__title">Store operations</h1>
-              <p className="admin-sidebar__description">
-                A sharper workspace for managing products, orders, users, and reviews without
-                bouncing across disconnected screens.
-              </p>
-            </div>
-
-            <nav className="admin-sidebar__nav">
-              {adminNavigation.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={({ isActive }) =>
-                      `admin-sidebar__link${isActive ? ' is-active' : ''}`
-                    }
-                  >
-                    <span className="admin-sidebar__link-icon">
-                      <Icon fontSize="small" />
-                    </span>
-                    <span className="admin-sidebar__link-copy">
-                      <span className="admin-sidebar__link-label">{item.label}</span>
-                      <span className="admin-sidebar__link-description">{item.description}</span>
-                    </span>
-                  </NavLink>
-                );
-              })}
-            </nav>
-
-            <div className="admin-sidebar__footer">
-              <div className="admin-sidebar__footnote">
-                <span className="admin-sidebar__footnote-bullet" aria-hidden="true" />
-                <span>
-                  <strong>Live ops</strong>
-                  <br />
-                  Keep the storefront healthy and fast.
-                </span>
-              </div>
-              <div className="admin-sidebar__footer-links">
-                {adminQuickLinks.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className="admin-btn admin-btn--ghost"
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          </aside>
-
-          <section className="admin-content">
-            <Outlet />
-          </section>
-        </div>
-      </main>
+    <div className="flex h-full flex-col bg-brand text-white">
+      <div className="flex items-center gap-2 px-5 py-5">
+        <LogoMark size={28} />
+        <span className="font-display text-xl font-extrabold">Kasuwa</span>
+      </div>
+      <nav className="flex-1 space-y-1 px-3">
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.end}
+            className={({ isActive }) =>
+              `block rounded-[8px] px-3 py-2 text-[14px] font-semibold transition-colors ${
+                isActive ? 'bg-white text-brand' : 'text-white/75 hover:bg-white/10 hover:text-white'
+              }`
+            }
+          >
+            {link.label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="border-t border-white/10 px-5 py-4 text-[12.5px]">
+        <p className="font-semibold">{user?.name || 'Admin'} · Admin</p>
+        <button type="button" onClick={onSignOut} className="mt-1 text-white/60 hover:text-white">
+          Log out
+        </button>
+      </div>
     </div>
   );
-};
+}
 
-export default AdminLayout;
+export default function AdminLayout() {
+  const user = useSelector(selectUser);
+  const signOut = useSignOut();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="flex min-h-screen bg-mist">
+      <aside className="hidden w-60 shrink-0 md:block">
+        <div className="fixed h-screen w-60">
+          <SidebarContent user={user} onSignOut={signOut} />
+        </div>
+      </aside>
+
+      {/* Mobile drawer */}
+      {open ? (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
+          <div className="absolute left-0 top-0 h-full w-60" onClick={() => setOpen(false)}>
+            <SidebarContent user={user} onSignOut={signOut} />
+          </div>
+        </div>
+      ) : null}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-center gap-3 border-b border-line bg-white px-4 py-3 md:hidden">
+          <button type="button" onClick={() => setOpen(true)} aria-label="Open menu">
+            <MenuRounded />
+          </button>
+          <span className="font-display text-lg font-bold text-brand">Kasuwa Admin</span>
+        </div>
+        <main className="flex-1 px-4 py-6 sm:px-8">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

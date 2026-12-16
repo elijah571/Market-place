@@ -1,0 +1,806 @@
+[
+  {
+    "slug": "seed-orbit-pro-14-laptop",
+    "product": "Orbit Pro 14 Laptop",
+    "file": "seed-orbit-pro-14-laptop-cover.png",
+    "public_id": "seed/products/seed-orbit-pro-14-laptop-cover",
+    "kind": "cover",
+    "color": "silver",
+    "size": "256GB"
+  },
+  {
+    "slug": "seed-orbit-pro-14-laptop",
+    "product": "Orbit Pro 14 Laptop",
+    "file": "seed-orbit-pro-14-laptop-detail.png",
+    "public_id": "seed/products/seed-orbit-pro-14-laptop-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-orbit-pro-14-laptop",
+    "product": "Orbit Pro 14 Laptop",
+    "file": "seed-orbit-pro-14-laptop-variant-1.png",
+    "public_id": "seed/products/seed-orbit-pro-14-laptop-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "silver",
+    "size": "256GB",
+    "sku": "SEED-ORBIT-PRO-14-LAPTOP-SILVER-256GB"
+  },
+  {
+    "slug": "seed-orbit-pro-14-laptop",
+    "product": "Orbit Pro 14 Laptop",
+    "file": "seed-orbit-pro-14-laptop-variant-2.png",
+    "public_id": "seed/products/seed-orbit-pro-14-laptop-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "graphite",
+    "size": "512GB",
+    "sku": "SEED-ORBIT-PRO-14-LAPTOP-GRAPHITE-512GB"
+  },
+  {
+    "slug": "seed-orbit-studio-16-laptop",
+    "product": "Orbit Studio 16 Laptop",
+    "file": "seed-orbit-studio-16-laptop-cover.png",
+    "public_id": "seed/products/seed-orbit-studio-16-laptop-cover",
+    "kind": "cover",
+    "color": "midnight",
+    "size": "512GB"
+  },
+  {
+    "slug": "seed-orbit-studio-16-laptop",
+    "product": "Orbit Studio 16 Laptop",
+    "file": "seed-orbit-studio-16-laptop-detail.png",
+    "public_id": "seed/products/seed-orbit-studio-16-laptop-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-orbit-studio-16-laptop",
+    "product": "Orbit Studio 16 Laptop",
+    "file": "seed-orbit-studio-16-laptop-variant-1.png",
+    "public_id": "seed/products/seed-orbit-studio-16-laptop-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "midnight",
+    "size": "512GB",
+    "sku": "SEED-ORBIT-STUDIO-16-LAPTOP-MIDNIGHT-512GB"
+  },
+  {
+    "slug": "seed-orbit-studio-16-laptop",
+    "product": "Orbit Studio 16 Laptop",
+    "file": "seed-orbit-studio-16-laptop-variant-2.png",
+    "public_id": "seed/products/seed-orbit-studio-16-laptop-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "midnight",
+    "size": "1TB",
+    "sku": "SEED-ORBIT-STUDIO-16-LAPTOP-MIDNIGHT-1TB"
+  },
+  {
+    "slug": "seed-pulse-x5-smartphone",
+    "product": "Pulse X5 Smartphone",
+    "file": "seed-pulse-x5-smartphone-cover.png",
+    "public_id": "seed/products/seed-pulse-x5-smartphone-cover",
+    "kind": "cover",
+    "color": "obsidian",
+    "size": "128GB"
+  },
+  {
+    "slug": "seed-pulse-x5-smartphone",
+    "product": "Pulse X5 Smartphone",
+    "file": "seed-pulse-x5-smartphone-detail.png",
+    "public_id": "seed/products/seed-pulse-x5-smartphone-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-pulse-x5-smartphone",
+    "product": "Pulse X5 Smartphone",
+    "file": "seed-pulse-x5-smartphone-variant-1.png",
+    "public_id": "seed/products/seed-pulse-x5-smartphone-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "obsidian",
+    "size": "128GB",
+    "sku": "SEED-PULSE-X5-SMARTPHONE-OBSIDIAN-128GB"
+  },
+  {
+    "slug": "seed-pulse-x5-smartphone",
+    "product": "Pulse X5 Smartphone",
+    "file": "seed-pulse-x5-smartphone-variant-2.png",
+    "public_id": "seed/products/seed-pulse-x5-smartphone-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "glacier",
+    "size": "256GB",
+    "sku": "SEED-PULSE-X5-SMARTPHONE-GLACIER-256GB"
+  },
+  {
+    "slug": "seed-pulse-mini-smartphone",
+    "product": "Pulse Mini Smartphone",
+    "file": "seed-pulse-mini-smartphone-cover.png",
+    "public_id": "seed/products/seed-pulse-mini-smartphone-cover",
+    "kind": "cover",
+    "color": "lavender",
+    "size": "128GB"
+  },
+  {
+    "slug": "seed-pulse-mini-smartphone",
+    "product": "Pulse Mini Smartphone",
+    "file": "seed-pulse-mini-smartphone-detail.png",
+    "public_id": "seed/products/seed-pulse-mini-smartphone-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-pulse-mini-smartphone",
+    "product": "Pulse Mini Smartphone",
+    "file": "seed-pulse-mini-smartphone-variant-1.png",
+    "public_id": "seed/products/seed-pulse-mini-smartphone-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "lavender",
+    "size": "128GB",
+    "sku": "SEED-PULSE-MINI-SMARTPHONE-LAVENDER-128GB"
+  },
+  {
+    "slug": "seed-pulse-mini-smartphone",
+    "product": "Pulse Mini Smartphone",
+    "file": "seed-pulse-mini-smartphone-variant-2.png",
+    "public_id": "seed/products/seed-pulse-mini-smartphone-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "charcoal",
+    "size": "256GB",
+    "sku": "SEED-PULSE-MINI-SMARTPHONE-CHARCOAL-256GB"
+  },
+  {
+    "slug": "seed-echo-buds-wireless-earbuds",
+    "product": "Echo Buds Wireless Earbuds",
+    "file": "seed-echo-buds-wireless-earbuds-cover.png",
+    "public_id": "seed/products/seed-echo-buds-wireless-earbuds-cover",
+    "kind": "cover",
+    "color": "white",
+    "size": "STANDARD"
+  },
+  {
+    "slug": "seed-echo-buds-wireless-earbuds",
+    "product": "Echo Buds Wireless Earbuds",
+    "file": "seed-echo-buds-wireless-earbuds-detail.png",
+    "public_id": "seed/products/seed-echo-buds-wireless-earbuds-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-echo-buds-wireless-earbuds",
+    "product": "Echo Buds Wireless Earbuds",
+    "file": "seed-echo-buds-wireless-earbuds-variant-1.png",
+    "public_id": "seed/products/seed-echo-buds-wireless-earbuds-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "white",
+    "size": "STANDARD",
+    "sku": "SEED-ECHO-BUDS-WIRELESS-EARBUDS-WHITE-STANDARD"
+  },
+  {
+    "slug": "seed-echo-buds-wireless-earbuds",
+    "product": "Echo Buds Wireless Earbuds",
+    "file": "seed-echo-buds-wireless-earbuds-variant-2.png",
+    "public_id": "seed/products/seed-echo-buds-wireless-earbuds-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "navy",
+    "size": "STANDARD",
+    "sku": "SEED-ECHO-BUDS-WIRELESS-EARBUDS-NAVY-STANDARD"
+  },
+  {
+    "slug": "seed-vertex-noise-canceling-headphones",
+    "product": "Vertex Noise-Canceling Headphones",
+    "file": "seed-vertex-noise-canceling-headphones-cover.png",
+    "public_id": "seed/products/seed-vertex-noise-canceling-headphones-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "STANDARD"
+  },
+  {
+    "slug": "seed-vertex-noise-canceling-headphones",
+    "product": "Vertex Noise-Canceling Headphones",
+    "file": "seed-vertex-noise-canceling-headphones-detail.png",
+    "public_id": "seed/products/seed-vertex-noise-canceling-headphones-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-vertex-noise-canceling-headphones",
+    "product": "Vertex Noise-Canceling Headphones",
+    "file": "seed-vertex-noise-canceling-headphones-variant-1.png",
+    "public_id": "seed/products/seed-vertex-noise-canceling-headphones-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "STANDARD",
+    "sku": "SEED-VERTEX-NOISE-CANCELING-HEADPHONES-BLACK-STANDARD"
+  },
+  {
+    "slug": "seed-vertex-noise-canceling-headphones",
+    "product": "Vertex Noise-Canceling Headphones",
+    "file": "seed-vertex-noise-canceling-headphones-variant-2.png",
+    "public_id": "seed/products/seed-vertex-noise-canceling-headphones-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "sand",
+    "size": "STANDARD",
+    "sku": "SEED-VERTEX-NOISE-CANCELING-HEADPHONES-SAND-STANDARD"
+  },
+  {
+    "slug": "seed-terra-trek-backpack",
+    "product": "Terra Trek Backpack",
+    "file": "seed-terra-trek-backpack-cover.png",
+    "public_id": "seed/products/seed-terra-trek-backpack-cover",
+    "kind": "cover",
+    "color": "olive",
+    "size": "20L"
+  },
+  {
+    "slug": "seed-terra-trek-backpack",
+    "product": "Terra Trek Backpack",
+    "file": "seed-terra-trek-backpack-detail.png",
+    "public_id": "seed/products/seed-terra-trek-backpack-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-terra-trek-backpack",
+    "product": "Terra Trek Backpack",
+    "file": "seed-terra-trek-backpack-variant-1.png",
+    "public_id": "seed/products/seed-terra-trek-backpack-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "olive",
+    "size": "20L",
+    "sku": "SEED-TERRA-TREK-BACKPACK-OLIVE-20L"
+  },
+  {
+    "slug": "seed-terra-trek-backpack",
+    "product": "Terra Trek Backpack",
+    "file": "seed-terra-trek-backpack-variant-2.png",
+    "public_id": "seed/products/seed-terra-trek-backpack-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "24L",
+    "sku": "SEED-TERRA-TREK-BACKPACK-BLACK-24L"
+  },
+  {
+    "slug": "seed-loom-essential-hoodie",
+    "product": "Loom Essential Hoodie",
+    "file": "seed-loom-essential-hoodie-cover.png",
+    "public_id": "seed/products/seed-loom-essential-hoodie-cover",
+    "kind": "cover",
+    "color": "ash",
+    "size": "M"
+  },
+  {
+    "slug": "seed-loom-essential-hoodie",
+    "product": "Loom Essential Hoodie",
+    "file": "seed-loom-essential-hoodie-detail.png",
+    "public_id": "seed/products/seed-loom-essential-hoodie-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-loom-essential-hoodie",
+    "product": "Loom Essential Hoodie",
+    "file": "seed-loom-essential-hoodie-variant-1.png",
+    "public_id": "seed/products/seed-loom-essential-hoodie-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "ash",
+    "size": "M",
+    "sku": "SEED-LOOM-ESSENTIAL-HOODIE-ASH-M"
+  },
+  {
+    "slug": "seed-loom-essential-hoodie",
+    "product": "Loom Essential Hoodie",
+    "file": "seed-loom-essential-hoodie-variant-2.png",
+    "public_id": "seed/products/seed-loom-essential-hoodie-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "ash",
+    "size": "L",
+    "sku": "SEED-LOOM-ESSENTIAL-HOODIE-ASH-L"
+  },
+  {
+    "slug": "seed-loom-essential-hoodie",
+    "product": "Loom Essential Hoodie",
+    "file": "seed-loom-essential-hoodie-variant-3.png",
+    "public_id": "seed/products/seed-loom-essential-hoodie-variant-3",
+    "kind": "variant",
+    "variant": 3,
+    "color": "forest",
+    "size": "XL",
+    "sku": "SEED-LOOM-ESSENTIAL-HOODIE-FOREST-XL"
+  },
+  {
+    "slug": "seed-loom-relaxed-tee",
+    "product": "Loom Relaxed Tee",
+    "file": "seed-loom-relaxed-tee-cover.png",
+    "public_id": "seed/products/seed-loom-relaxed-tee-cover",
+    "kind": "cover",
+    "color": "white",
+    "size": "M"
+  },
+  {
+    "slug": "seed-loom-relaxed-tee",
+    "product": "Loom Relaxed Tee",
+    "file": "seed-loom-relaxed-tee-detail.png",
+    "public_id": "seed/products/seed-loom-relaxed-tee-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-loom-relaxed-tee",
+    "product": "Loom Relaxed Tee",
+    "file": "seed-loom-relaxed-tee-variant-1.png",
+    "public_id": "seed/products/seed-loom-relaxed-tee-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "white",
+    "size": "M",
+    "sku": "SEED-LOOM-RELAXED-TEE-WHITE-M"
+  },
+  {
+    "slug": "seed-loom-relaxed-tee",
+    "product": "Loom Relaxed Tee",
+    "file": "seed-loom-relaxed-tee-variant-2.png",
+    "public_id": "seed/products/seed-loom-relaxed-tee-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "L",
+    "sku": "SEED-LOOM-RELAXED-TEE-BLACK-L"
+  },
+  {
+    "slug": "seed-loom-relaxed-tee",
+    "product": "Loom Relaxed Tee",
+    "file": "seed-loom-relaxed-tee-variant-3.png",
+    "public_id": "seed/products/seed-loom-relaxed-tee-variant-3",
+    "kind": "variant",
+    "variant": 3,
+    "color": "stone",
+    "size": "XL",
+    "sku": "SEED-LOOM-RELAXED-TEE-STONE-XL"
+  },
+  {
+    "slug": "seed-stride-runner-2",
+    "product": "Stride Runner 2",
+    "file": "seed-stride-runner-2-cover.png",
+    "public_id": "seed/products/seed-stride-runner-2-cover",
+    "kind": "cover",
+    "color": "white",
+    "size": "42"
+  },
+  {
+    "slug": "seed-stride-runner-2",
+    "product": "Stride Runner 2",
+    "file": "seed-stride-runner-2-detail.png",
+    "public_id": "seed/products/seed-stride-runner-2-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-stride-runner-2",
+    "product": "Stride Runner 2",
+    "file": "seed-stride-runner-2-variant-1.png",
+    "public_id": "seed/products/seed-stride-runner-2-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "white",
+    "size": "42",
+    "sku": "SEED-STRIDE-RUNNER-2-WHITE-42"
+  },
+  {
+    "slug": "seed-stride-runner-2",
+    "product": "Stride Runner 2",
+    "file": "seed-stride-runner-2-variant-2.png",
+    "public_id": "seed/products/seed-stride-runner-2-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "blue",
+    "size": "43",
+    "sku": "SEED-STRIDE-RUNNER-2-BLUE-43"
+  },
+  {
+    "slug": "seed-stride-runner-2",
+    "product": "Stride Runner 2",
+    "file": "seed-stride-runner-2-variant-3.png",
+    "public_id": "seed/products/seed-stride-runner-2-variant-3",
+    "kind": "variant",
+    "variant": 3,
+    "color": "black",
+    "size": "44",
+    "sku": "SEED-STRIDE-RUNNER-2-BLACK-44"
+  },
+  {
+    "slug": "seed-stride-court-classic",
+    "product": "Stride Court Classic",
+    "file": "seed-stride-court-classic-cover.png",
+    "public_id": "seed/products/seed-stride-court-classic-cover",
+    "kind": "cover",
+    "color": "white",
+    "size": "41"
+  },
+  {
+    "slug": "seed-stride-court-classic",
+    "product": "Stride Court Classic",
+    "file": "seed-stride-court-classic-detail.png",
+    "public_id": "seed/products/seed-stride-court-classic-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-stride-court-classic",
+    "product": "Stride Court Classic",
+    "file": "seed-stride-court-classic-variant-1.png",
+    "public_id": "seed/products/seed-stride-court-classic-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "white",
+    "size": "41",
+    "sku": "SEED-STRIDE-COURT-CLASSIC-WHITE-41"
+  },
+  {
+    "slug": "seed-stride-court-classic",
+    "product": "Stride Court Classic",
+    "file": "seed-stride-court-classic-variant-2.png",
+    "public_id": "seed/products/seed-stride-court-classic-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "tan",
+    "size": "42",
+    "sku": "SEED-STRIDE-COURT-CLASSIC-TAN-42"
+  },
+  {
+    "slug": "seed-stride-court-classic",
+    "product": "Stride Court Classic",
+    "file": "seed-stride-court-classic-variant-3.png",
+    "public_id": "seed/products/seed-stride-court-classic-variant-3",
+    "kind": "variant",
+    "variant": 3,
+    "color": "black",
+    "size": "43",
+    "sku": "SEED-STRIDE-COURT-CLASSIC-BLACK-43"
+  },
+  {
+    "slug": "seed-vision-55-4k-smart-tv",
+    "product": "Vision 55 4K Smart TV",
+    "file": "seed-vision-55-4k-smart-tv-cover.png",
+    "public_id": "seed/products/seed-vision-55-4k-smart-tv-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "55IN"
+  },
+  {
+    "slug": "seed-vision-55-4k-smart-tv",
+    "product": "Vision 55 4K Smart TV",
+    "file": "seed-vision-55-4k-smart-tv-detail.png",
+    "public_id": "seed/products/seed-vision-55-4k-smart-tv-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-vision-55-4k-smart-tv",
+    "product": "Vision 55 4K Smart TV",
+    "file": "seed-vision-55-4k-smart-tv-variant-1.png",
+    "public_id": "seed/products/seed-vision-55-4k-smart-tv-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "55IN",
+    "sku": "SEED-VISION-55-4K-SMART-TV-BLACK-55IN"
+  },
+  {
+    "slug": "seed-vision-55-4k-smart-tv",
+    "product": "Vision 55 4K Smart TV",
+    "file": "seed-vision-55-4k-smart-tv-variant-2.png",
+    "public_id": "seed/products/seed-vision-55-4k-smart-tv-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "65IN",
+    "sku": "SEED-VISION-55-4K-SMART-TV-BLACK-65IN"
+  },
+  {
+    "slug": "seed-vision-65-qled-tv",
+    "product": "Vision 65 QLED TV",
+    "file": "seed-vision-65-qled-tv-cover.png",
+    "public_id": "seed/products/seed-vision-65-qled-tv-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "65IN"
+  },
+  {
+    "slug": "seed-vision-65-qled-tv",
+    "product": "Vision 65 QLED TV",
+    "file": "seed-vision-65-qled-tv-detail.png",
+    "public_id": "seed/products/seed-vision-65-qled-tv-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-vision-65-qled-tv",
+    "product": "Vision 65 QLED TV",
+    "file": "seed-vision-65-qled-tv-variant-1.png",
+    "public_id": "seed/products/seed-vision-65-qled-tv-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "65IN",
+    "sku": "SEED-VISION-65-QLED-TV-BLACK-65IN"
+  },
+  {
+    "slug": "seed-vision-65-qled-tv",
+    "product": "Vision 65 QLED TV",
+    "file": "seed-vision-65-qled-tv-variant-2.png",
+    "public_id": "seed/products/seed-vision-65-qled-tv-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "75IN",
+    "sku": "SEED-VISION-65-QLED-TV-BLACK-75IN"
+  },
+  {
+    "slug": "seed-capture-pro-mirrorless-camera",
+    "product": "Capture Pro Mirrorless Camera",
+    "file": "seed-capture-pro-mirrorless-camera-cover.png",
+    "public_id": "seed/products/seed-capture-pro-mirrorless-camera-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "BODY"
+  },
+  {
+    "slug": "seed-capture-pro-mirrorless-camera",
+    "product": "Capture Pro Mirrorless Camera",
+    "file": "seed-capture-pro-mirrorless-camera-detail.png",
+    "public_id": "seed/products/seed-capture-pro-mirrorless-camera-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-capture-pro-mirrorless-camera",
+    "product": "Capture Pro Mirrorless Camera",
+    "file": "seed-capture-pro-mirrorless-camera-variant-1.png",
+    "public_id": "seed/products/seed-capture-pro-mirrorless-camera-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "BODY",
+    "sku": "SEED-CAPTURE-PRO-MIRRORLESS-CAMERA-BLACK-BODY"
+  },
+  {
+    "slug": "seed-capture-pro-mirrorless-camera",
+    "product": "Capture Pro Mirrorless Camera",
+    "file": "seed-capture-pro-mirrorless-camera-variant-2.png",
+    "public_id": "seed/products/seed-capture-pro-mirrorless-camera-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "KIT",
+    "sku": "SEED-CAPTURE-PRO-MIRRORLESS-CAMERA-BLACK-KIT"
+  },
+  {
+    "slug": "seed-capture-pocket-creator-cam",
+    "product": "Capture Pocket Creator Cam",
+    "file": "seed-capture-pocket-creator-cam-cover.png",
+    "public_id": "seed/products/seed-capture-pocket-creator-cam-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "STANDARD"
+  },
+  {
+    "slug": "seed-capture-pocket-creator-cam",
+    "product": "Capture Pocket Creator Cam",
+    "file": "seed-capture-pocket-creator-cam-detail.png",
+    "public_id": "seed/products/seed-capture-pocket-creator-cam-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-capture-pocket-creator-cam",
+    "product": "Capture Pocket Creator Cam",
+    "file": "seed-capture-pocket-creator-cam-variant-1.png",
+    "public_id": "seed/products/seed-capture-pocket-creator-cam-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "STANDARD",
+    "sku": "SEED-CAPTURE-POCKET-CREATOR-CAM-BLACK-STANDARD"
+  },
+  {
+    "slug": "seed-capture-pocket-creator-cam",
+    "product": "Capture Pocket Creator Cam",
+    "file": "seed-capture-pocket-creator-cam-variant-2.png",
+    "public_id": "seed/products/seed-capture-pocket-creator-cam-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "silver",
+    "size": "STANDARD",
+    "sku": "SEED-CAPTURE-POCKET-CREATOR-CAM-SILVER-STANDARD"
+  },
+  {
+    "slug": "seed-atlas-wireless-mouse",
+    "product": "Atlas Wireless Mouse",
+    "file": "seed-atlas-wireless-mouse-cover.png",
+    "public_id": "seed/products/seed-atlas-wireless-mouse-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "STANDARD"
+  },
+  {
+    "slug": "seed-atlas-wireless-mouse",
+    "product": "Atlas Wireless Mouse",
+    "file": "seed-atlas-wireless-mouse-detail.png",
+    "public_id": "seed/products/seed-atlas-wireless-mouse-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-atlas-wireless-mouse",
+    "product": "Atlas Wireless Mouse",
+    "file": "seed-atlas-wireless-mouse-variant-1.png",
+    "public_id": "seed/products/seed-atlas-wireless-mouse-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "STANDARD",
+    "sku": "SEED-ATLAS-WIRELESS-MOUSE-BLACK-STANDARD"
+  },
+  {
+    "slug": "seed-atlas-wireless-mouse",
+    "product": "Atlas Wireless Mouse",
+    "file": "seed-atlas-wireless-mouse-variant-2.png",
+    "public_id": "seed/products/seed-atlas-wireless-mouse-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "pearl",
+    "size": "STANDARD",
+    "sku": "SEED-ATLAS-WIRELESS-MOUSE-PEARL-STANDARD"
+  },
+  {
+    "slug": "seed-atlas-mechanical-keyboard",
+    "product": "Atlas Mechanical Keyboard",
+    "file": "seed-atlas-mechanical-keyboard-cover.png",
+    "public_id": "seed/products/seed-atlas-mechanical-keyboard-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "75%"
+  },
+  {
+    "slug": "seed-atlas-mechanical-keyboard",
+    "product": "Atlas Mechanical Keyboard",
+    "file": "seed-atlas-mechanical-keyboard-detail.png",
+    "public_id": "seed/products/seed-atlas-mechanical-keyboard-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-atlas-mechanical-keyboard",
+    "product": "Atlas Mechanical Keyboard",
+    "file": "seed-atlas-mechanical-keyboard-variant-1.png",
+    "public_id": "seed/products/seed-atlas-mechanical-keyboard-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "75%",
+    "sku": "SEED-ATLAS-MECHANICAL-KEYBOARD-BLACK-75"
+  },
+  {
+    "slug": "seed-atlas-mechanical-keyboard",
+    "product": "Atlas Mechanical Keyboard",
+    "file": "seed-atlas-mechanical-keyboard-variant-2.png",
+    "public_id": "seed/products/seed-atlas-mechanical-keyboard-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "white",
+    "size": "75%",
+    "sku": "SEED-ATLAS-MECHANICAL-KEYBOARD-WHITE-75"
+  },
+  {
+    "slug": "seed-halo-fit-smartwatch",
+    "product": "Halo Fit Smartwatch",
+    "file": "seed-halo-fit-smartwatch-cover.png",
+    "public_id": "seed/products/seed-halo-fit-smartwatch-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "41MM"
+  },
+  {
+    "slug": "seed-halo-fit-smartwatch",
+    "product": "Halo Fit Smartwatch",
+    "file": "seed-halo-fit-smartwatch-detail.png",
+    "public_id": "seed/products/seed-halo-fit-smartwatch-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-halo-fit-smartwatch",
+    "product": "Halo Fit Smartwatch",
+    "file": "seed-halo-fit-smartwatch-variant-1.png",
+    "public_id": "seed/products/seed-halo-fit-smartwatch-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "41MM",
+    "sku": "SEED-HALO-FIT-SMARTWATCH-BLACK-41MM"
+  },
+  {
+    "slug": "seed-halo-fit-smartwatch",
+    "product": "Halo Fit Smartwatch",
+    "file": "seed-halo-fit-smartwatch-variant-2.png",
+    "public_id": "seed/products/seed-halo-fit-smartwatch-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "rose",
+    "size": "45MM",
+    "sku": "SEED-HALO-FIT-SMARTWATCH-ROSE-45MM"
+  },
+  {
+    "slug": "seed-homehub-streaming-box",
+    "product": "HomeHub Streaming Box",
+    "file": "seed-homehub-streaming-box-cover.png",
+    "public_id": "seed/products/seed-homehub-streaming-box-cover",
+    "kind": "cover",
+    "color": "black",
+    "size": "STANDARD"
+  },
+  {
+    "slug": "seed-homehub-streaming-box",
+    "product": "HomeHub Streaming Box",
+    "file": "seed-homehub-streaming-box-detail.png",
+    "public_id": "seed/products/seed-homehub-streaming-box-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-homehub-streaming-box",
+    "product": "HomeHub Streaming Box",
+    "file": "seed-homehub-streaming-box-variant-1.png",
+    "public_id": "seed/products/seed-homehub-streaming-box-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "black",
+    "size": "STANDARD",
+    "sku": "SEED-HOMEHUB-STREAMING-BOX-BLACK-STANDARD"
+  },
+  {
+    "slug": "seed-homehub-streaming-box",
+    "product": "HomeHub Streaming Box",
+    "file": "seed-homehub-streaming-box-variant-2.png",
+    "public_id": "seed/products/seed-homehub-streaming-box-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "PLUS",
+    "sku": "SEED-HOMEHUB-STREAMING-BOX-BLACK-PLUS"
+  },
+  {
+    "slug": "seed-aero-charge-65w-charger",
+    "product": "Aero Charge 65W Charger",
+    "file": "seed-aero-charge-65w-charger-cover.png",
+    "public_id": "seed/products/seed-aero-charge-65w-charger-cover",
+    "kind": "cover",
+    "color": "white",
+    "size": "65W"
+  },
+  {
+    "slug": "seed-aero-charge-65w-charger",
+    "product": "Aero Charge 65W Charger",
+    "file": "seed-aero-charge-65w-charger-detail.png",
+    "public_id": "seed/products/seed-aero-charge-65w-charger-detail",
+    "kind": "detail"
+  },
+  {
+    "slug": "seed-aero-charge-65w-charger",
+    "product": "Aero Charge 65W Charger",
+    "file": "seed-aero-charge-65w-charger-variant-1.png",
+    "public_id": "seed/products/seed-aero-charge-65w-charger-variant-1",
+    "kind": "variant",
+    "variant": 1,
+    "color": "white",
+    "size": "65W",
+    "sku": "SEED-AERO-CHARGE-65W-CHARGER-WHITE-65W"
+  },
+  {
+    "slug": "seed-aero-charge-65w-charger",
+    "product": "Aero Charge 65W Charger",
+    "file": "seed-aero-charge-65w-charger-variant-2.png",
+    "public_id": "seed/products/seed-aero-charge-65w-charger-variant-2",
+    "kind": "variant",
+    "variant": 2,
+    "color": "black",
+    "size": "100W",
+    "sku": "SEED-AERO-CHARGE-65W-CHARGER-BLACK-100W"
+  }
+]

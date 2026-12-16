@@ -1,7 +1,7 @@
-export const formatCurrency = (value) =>
+export const formatCurrency = (value, currency = 'USD') =>
   new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency: currency || 'USD',
     maximumFractionDigits: 2,
   }).format(Number(value || 0));
 

@@ -1,9 +1,0 @@
-/* Order detail — line item imagery, emerald theme. */
-
-.order-item-image {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-  border: 1px solid var(--border-color);
-}
