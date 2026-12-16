@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import CheckoutSteps from '../../components/checkout/CheckoutSteps';
 import Spinner from '../../components/ui/Spinner';
 import { useAddresses, useAddAddress } from '../../api/account';
-import { useCreateOrder } from '../../api/orders';
+import { useSyncCart } from '../../api/cart';
 import { useValidatePromo } from '../../api/promotions';
 import {
   selectCartItems,
@@ -31,7 +31,7 @@ export default function CheckoutDelivery() {
   const promoCode = useSelector(selectPromoCode);
   const addresses = useAddresses();
   const addAddress = useAddAddress();
-  const createOrder = useCreateOrder();
+  const syncCart = useSyncCart();
   const validatePromo = useValidatePromo();
 
   const [selectedId, setSelectedId] = useState(null);
@@ -87,7 +87,7 @@ export default function CheckoutDelivery() {
     );
   };
 
-  const placeOrder = () => {
+  const continueToPayment = () => {
     if (!selectedAddress) {
       toast.error('Add a delivery address first.');
       return;
@@ -100,31 +100,15 @@ export default function CheckoutDelivery() {
       pinCode: selectedAddress.pinCode,
       phoneNo: selectedAddress.phoneNo,
     };
-    const orderItems = items.map((item) => ({
-      name: item.name,
-      price: item.price,
-      quantity: item.quantity,
-      image: item.image,
-      product: item.product,
-      selectedColor: item.selectedColor || undefined,
-      selectedSize: item.selectedSize || undefined,
-      variantId: item.variantId || undefined,
-    }));
 
-    createOrder.mutate(
+    // Persist the delivery address onto the cart — payment initialization reads
+    // shippingInfo from the cart, and the order is created once payment succeeds.
+    syncCart.mutate(
+      { items, shippingInfo, promoCode },
       {
-        shippingInfo,
-        orderItems,
-        itemPrice: subtotal,
-        taxPrice: 0,
-        shippingPrice: shipping,
-        discountPrice: discount,
-        promoCode: promoCode || undefined,
-        totalPrice: total,
-      },
-      {
-        onSuccess: (order) => navigate(`/checkout/payment?orderId=${order._id}`),
-        onError: (err) => toast.error(err.response?.data?.message || 'Could not place order.'),
+        onSuccess: () => navigate('/checkout/payment'),
+        onError: (err) =>
+          toast.error(err.response?.data?.message || 'Could not save your delivery details.'),
       }
     );
   };
@@ -235,8 +219,13 @@ export default function CheckoutDelivery() {
             <span className="text-lg font-bold">Total</span>
             <span className="font-display text-xl font-bold text-brand">{formatCurrency(total)}</span>
           </div>
-          <button type="button" className="btn-buy mt-4 w-full" onClick={placeOrder} disabled={createOrder.isPending}>
-            {createOrder.isPending ? 'Placing order…' : 'Place order'}
+          <button
+            type="button"
+            className="btn-buy mt-4 w-full"
+            onClick={continueToPayment}
+            disabled={syncCart.isPending}
+          >
+            {syncCart.isPending ? 'Saving…' : 'Continue to payment'}
           </button>
         </aside>
       </div>

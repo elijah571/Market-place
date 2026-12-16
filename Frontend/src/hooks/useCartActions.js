@@ -8,7 +8,21 @@ export function useCartActions() {
   const dispatch = useDispatch();
 
   const addToCart = (product, opts = {}) => {
-    const variant = opts.variant || null;
+    // Products with variants must be added with one, or the server drops the
+    // line as `variant_required`. Resolve from the chosen options, else fall
+    // back to the first in-stock variant.
+    let variant = opts.variant || null;
+    const variants = Array.isArray(product.variants) ? product.variants : [];
+    if (!variant && variants.length) {
+      variant =
+        variants.find(
+          (v) =>
+            (!opts.selectedColor || v.color === opts.selectedColor) &&
+            (!opts.selectedSize || v.size === opts.selectedSize)
+        ) ||
+        variants.find((v) => (v.stock ?? 0) > 0) ||
+        variants[0];
+    }
     dispatch(
       addItem({
         product: productId(product),

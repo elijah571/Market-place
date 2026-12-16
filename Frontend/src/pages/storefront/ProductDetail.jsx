@@ -47,6 +47,17 @@ export default function ProductDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, isAuthenticated]);
 
+  // Pre-select the first variant once the product loads (keyed on id so it only
+  // seeds once) — mirrors the deck's pre-selected size and keeps price/stock live.
+  const [seededId, setSeededId] = useState(null);
+  if (data && data._id !== seededId) {
+    setSeededId(data._id);
+    const first = data.variants?.[0];
+    setColor(first?.color || '');
+    setSize(first?.size || '');
+    setActiveIndex(0);
+  }
+
   const colors = data?.colors?.length
     ? data.colors
     : [...new Set((data?.variants || []).map((v) => v.color).filter(Boolean))];
