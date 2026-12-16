@@ -31,6 +31,7 @@ export default function Footer() {
           <h4 className="mb-2 text-[13px] font-bold text-ink">Help</h4>
           <ul className="space-y-1.5 text-[12.5px] text-ink/60">
             <li><Link to="/system-status" className="hover:text-brand">System status</Link></li>
+            <li><Link to="/ui-states" className="hover:text-brand">UI states</Link></li>
           </ul>
         </div>
       </div>

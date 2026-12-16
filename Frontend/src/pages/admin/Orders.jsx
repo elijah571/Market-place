@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAdminOrders } from '../../api/admin';
+import { useAdminOrders, useDashboard } from '../../api/admin';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import StatusPill from '../../components/ui/StatusPill';
 import Pagination from '../../components/ui/Pagination';
@@ -19,8 +19,17 @@ export default function Orders() {
   const [page, setPage] = useState(1);
 
   const query = useAdminOrders({ status: status || undefined, page });
+  const dashboard = useDashboard();
   const items = query.data?.items || [];
   const meta = query.data?.meta || {};
+
+  // Per-status counts for the filter chips (matches the deck's "Processing 18").
+  const statusCounts = {};
+  (dashboard.data?.breakdowns?.orderStatus || []).forEach((s) => {
+    statusCounts[String(s.label).toLowerCase()] = s.value;
+  });
+  const countFor = (value) =>
+    value === '' ? dashboard.data?.overview?.orders : statusCounts[value.toLowerCase()];
 
   return (
     <div>
@@ -29,6 +38,7 @@ export default function Orders() {
       <div className="mt-6 flex flex-wrap gap-2">
         {FILTERS.map((f) => {
           const active = status === f.value;
+          const count = countFor(f.value);
           return (
             <button
               key={f.value || 'all'}
@@ -40,6 +50,9 @@ export default function Orders() {
               }}
             >
               {f.label}
+              {count != null ? (
+                <span className={active ? 'text-white/70' : 'text-ink/45'}>{count}</span>
+              ) : null}
             </button>
           );
         })}

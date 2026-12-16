@@ -45,6 +45,7 @@ import UserDetail from './pages/admin/UserDetail';
 
 // System
 import SystemStatus from './pages/system/SystemStatus';
+import UiStates from './pages/system/UiStates';
 import NotFound from './pages/system/NotFound';
 
 export default function App() {
@@ -58,6 +59,7 @@ export default function App() {
         <Route path="product/:id/reviews" element={<Reviews />} />
         <Route path="cart" element={<Cart />} />
         <Route path="system-status" element={<SystemStatus />} />
+        <Route path="ui-states" element={<UiStates />} />
         <Route element={<UserRoute />}>
           <Route path="checkout" element={<CheckoutDelivery />} />
           <Route path="checkout/payment" element={<CheckoutPayment />} />

@@ -9,6 +9,7 @@ import {
 import { formatCurrency } from '../../utils/formatters';
 import StatusPill from '../../components/ui/StatusPill';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
+import ProductImage from '../../components/product/ProductImage';
 import { HttpState } from '../../components/ui/states';
 
 const STATUS_OPTIONS = ['Processing', 'Shipped', 'Delivered', 'Cancelled'];
@@ -100,7 +101,25 @@ export default function ManageOrder() {
                 <tbody>
                   {(order.orderItems || []).map((it, i) => (
                     <tr key={it.product || i} className="border-b border-line last:border-0">
-                      <td className="px-5 py-3 text-ink">{it.name}</td>
+                      <td className="px-5 py-3">
+                        <div className="flex items-center gap-3">
+                          <ProductImage
+                            src={it.image}
+                            alt={it.name}
+                            seed={it.product || it.name}
+                            className="h-10 w-10 shrink-0"
+                            rounded={8}
+                          />
+                          <div className="min-w-0">
+                            <span className="block truncate text-ink">{it.name}</span>
+                            {it.selectedColor || it.selectedSize ? (
+                              <span className="text-[12px] capitalize text-ink/50">
+                                {[it.selectedColor, it.selectedSize].filter(Boolean).join(' · ')}
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                      </td>
                       <td className="px-5 py-3 text-ink/80">{it.quantity}</td>
                       <td className="px-5 py-3 text-right text-ink">{formatCurrency(it.price)}</td>
                     </tr>

@@ -155,8 +155,8 @@ export default function UserDetail() {
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
               >
-                <option value="user">user</option>
-                <option value="admin">admin</option>
+                <option value="user">Customer</option>
+                <option value="admin">Admin</option>
               </select>
               <p className="mt-2 rounded-[8px] bg-marigold-soft px-3 py-2 text-[12.5px] text-ink/70">
                 Admins can change products, orders and users. Check before saving.

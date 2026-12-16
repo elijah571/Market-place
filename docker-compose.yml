@@ -46,6 +46,9 @@ services:
       NODE_ENV: production
       PORT: 6000
       MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-marketplace_admin}:${MONGO_INITDB_ROOT_PASSWORD:-marketplace_admin_password}@mongodb:27017/marketplace?authSource=admin
+      # Single-node Mongo (no replica set) can't run multi-document transactions;
+      # allow non-transactional cart→order conversion for this local stack.
+      MONGO_REQUIRE_TRANSACTIONS: "false"
       REDIS_URL: redis://redis:6379
       REDIS_ENABLED: "true"
       REDIS_REQUIRED: "false"

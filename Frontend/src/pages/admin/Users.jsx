@@ -78,7 +78,7 @@ export default function Users() {
                       <td className="px-5 py-3 text-ink/70">{u.email}</td>
                       <td className="px-5 py-3">
                         <span className={u.role === 'admin' ? 'pill-processing' : 'pill-shipped'}>
-                          {u.role}
+                          {u.role === 'admin' ? 'Admin' : 'Customer'}
                         </span>
                       </td>
                       <td className="px-5 py-3 text-ink/70">{formatDate(u.createdAt)}</td>
